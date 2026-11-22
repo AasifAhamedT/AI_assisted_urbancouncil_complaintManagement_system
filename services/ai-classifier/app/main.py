@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 from app.classifier import ClassificationService, create_classification_service
 from app.config import get_settings
 from app.errors import ClassificationError
+from app.internal_auth import InternalServiceAuthMiddleware
 from app.models import ClassificationRequest, ClassificationResponse
 from app.request_context import RequestContextMiddleware
 
@@ -16,6 +17,7 @@ app = FastAPI(
     title="Smart Urban Council AI Classification Service",
     version="0.1.0",
 )
+app.add_middleware(InternalServiceAuthMiddleware)
 app.add_middleware(RequestContextMiddleware)
 
 
@@ -67,9 +69,10 @@ def health() -> dict[str, str]:
 @app.get("/ready", tags=["Operations"])
 def readiness() -> dict[str, str | bool]:
     return {
-        "status": "ready" if settings.provider_configured else "configuration_required",
+        "status": "ready" if settings.provider_configured and len(settings.internal_service_token.get_secret_value()) >= 32 else "configuration_required",
         "service": settings.service_name,
         "provider_configured": settings.provider_configured,
+        "service_auth_configured": len(settings.internal_service_token.get_secret_value()) >= 32,
     }
 
 

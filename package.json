@@ -8,6 +8,7 @@
     "packages/*"
   ],
   "scripts": {
+    "setup:service-auth": "node scripts/configure-service-auth.mjs",
     "dev:api": "npm run dev --workspace @sucms/api",
     "dev:web": "npm run dev --workspace @sucms/web",
     "build": "npm run build --workspaces --if-present",

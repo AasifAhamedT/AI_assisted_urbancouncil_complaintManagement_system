@@ -49,6 +49,8 @@ postman/                Future API collection and environment templates
 - Phase 16: authorized document ingestion/versioning, Gemini/ChromaDB retrieval, citation validation, explicit abstention, Citizen document guide, Administrator governance, live role checks, and responsive browser workflows implemented and verified.
 - Phase 17: secured operational reporting API and Department/Administrator analytics UI with CSV and PDF downloads. Automated checks, live role checks, metric reconciliation, Department isolation, desktop/mobile layouts, and CSV download verified. PDF generation, full-year pagination, signed-in browser download, and all downloaded PDF pages verified.
 
+- Phase 18: security fixes and regression review completed. 141 automated tests, 250 live assertions, nine reconciled reports, synthetic AI/RAG checks, and browser service readiness passed. See the [security test report](docs/testing/phase-18-security-test-report.md) for residual ChromaDB dependency findings and deployment constraints.
+
 ## Setup
 
 Follow the [Development Environment Setup](docs/project/environment-setup.md). Real `.env` files are local-only and must never be committed.

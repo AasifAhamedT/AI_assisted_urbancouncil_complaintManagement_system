@@ -13,6 +13,9 @@ const validInput = {
 };
 
 describe("knowledge service", () => {
+  it.each(["constructor", "__proto__", "toString"])("rejects prototype media type %s", mediaType => {
+    expect(() => new KnowledgeService().ingest({ ...validInput, mediaType })).toThrow(expect.objectContaining({ statusCode: 415 }));
+  });
   it("forwards only validated document content and trusted actor identity", async () => {
     const ingest = vi.fn(async () => ({ id: "document-id" }));
     const service = new KnowledgeService({ ingest } as unknown as RagClient);

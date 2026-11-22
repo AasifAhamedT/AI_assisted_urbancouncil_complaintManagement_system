@@ -34,7 +34,7 @@ def test_query_requires_provider_configuration() -> None:
         response = client.post(
             "/v1/query",
             json={"question": "What is the documented procedure?"},
-            headers={"x-request-id": "rag-query-test"},
+            headers={"x-request-id": "rag-query-test", "x-internal-service-token": "phase18-test-internal-token-with-32-characters"},
         )
     finally:
         app.dependency_overrides.clear()

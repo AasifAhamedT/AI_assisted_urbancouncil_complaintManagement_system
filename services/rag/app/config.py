@@ -1,7 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     service_host: str = "127.0.0.1"
     service_port: int = Field(default=8002, ge=1, le=65535)
     log_level: str = "INFO"
+    internal_service_token: SecretStr = SecretStr("")
     gemini_api_key: str = ""
     gemini_generation_model: str = ""
     gemini_embedding_model: str = ""

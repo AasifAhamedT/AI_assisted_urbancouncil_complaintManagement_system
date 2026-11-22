@@ -50,14 +50,14 @@ export class KnowledgeService {
 
   private validateUpload(filename: string, mediaType: string, content: Buffer): void {
     const normalized = filename.trim();
-    if (!normalized || normalized.length > 255 || basename(normalized) !== normalized || normalized.includes("\0")) {
+    if (!normalized || normalized.length > 255 || basename(normalized) !== normalized || /[\\/\x00-\x1f\x7f]/.test(normalized)) {
       throw new AppError(400, "INVALID_DOCUMENT_FILENAME", "The document filename is invalid.");
     }
     if (!content.length) throw new AppError(400, "EMPTY_DOCUMENT", "The uploaded document is empty.");
     if (content.length > env.MAX_KNOWLEDGE_DOCUMENT_BYTES) {
       throw new AppError(413, "DOCUMENT_TOO_LARGE", "The uploaded document is too large.");
     }
-    if (!(mediaType in mediaTypes)) {
+    if (!Object.hasOwn(mediaTypes, mediaType)) {
       throw new AppError(415, "DOCUMENT_TYPE_NOT_SUPPORTED", "Only PDF, DOCX, and UTF-8 text documents are supported.");
     }
     const type = mediaType as keyof typeof mediaTypes;

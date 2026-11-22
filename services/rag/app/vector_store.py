@@ -29,6 +29,7 @@ class ChromaVectorStore:
         self._collection = client.get_or_create_collection(
             "authorized_knowledge",
             metadata={"hnsw:space": "cosine"},
+            embedding_function=None,  # Embeddings come only from our configured provider.
         )
 
     def replace_document(self, chunks: list[TextChunk], embeddings: list[list[float]]) -> None:

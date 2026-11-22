@@ -91,12 +91,15 @@ export class RagClient {
   }
 
   private async request(path: string, init: RequestInit, requestId: string): Promise<unknown> {
+    if (!env.RAG_SERVICE_TOKEN) {
+      throw new AppError(503, "RAG_SERVICE_AUTH_NOT_CONFIGURED", "The knowledge service connection is not configured.");
+    }
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), env.RAG_TIMEOUT_MS);
     try {
       const response = await fetch(`${env.RAG_BASE_URL}${path}`, {
         ...init,
-        headers: { accept: "application/json", "x-request-id": requestId, ...init.headers },
+        headers: { ...init.headers, accept: "application/json", "x-request-id": requestId, "x-internal-service-token": env.RAG_SERVICE_TOKEN },
         signal: controller.signal
       });
       const body: unknown = await response.json().catch(() => null);

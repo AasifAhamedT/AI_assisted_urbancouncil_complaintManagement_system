@@ -20,7 +20,9 @@
 | 15 — In-app notifications | Complete and verified | Migration 010, durable recipient-scoped history, unread state, preferences, deduplication, failure audit/logging, complaint/classification/reassignment event integration, cross-recipient denial, navigation badge, responsive notification centre, automated regression tests, live role checks, and browser flows verified. |
 | 16 — Source-grounded RAG chatbot | Complete and verified | Authenticated Express adapter, Administrator-only PDF/DOCX/text ingestion and version governance, Gemini embeddings/generation, ChromaDB retrieval, citation validation, abstention, Citizen chatbot, responsive interfaces, automated security/business tests, live version/deactivation/reactivation workflow, role denials, and browser QA verified. No MySQL migration is required. |
 | 17 — Reports and analytics | Complete and verified | API/data reconciliation and live authorization checks passed; desktop/mobile Reports layouts and CSV download inspected. CSV and PDF exports preserve the loaded scope and filters. All 9 web tests pass, including full-year PDF pagination; production build passes. Signed-in PDF download and all four downloaded pages verified. No migration is required. |
-| 18 onward | Not started | Requires phase approval after Phase 17 live verification. |
+| 18 — Testing and security review | Complete; residual findings documented | 141 automated tests, 250 live authorization/database assertions, nine reconciled reports, guarded synthetic Gemini/RAG checks, and browser readiness verification passed. Internal service authentication, refresh races, upload validation, token claims, and RAG version checks hardened. See the Phase 18 security test report for outstanding upstream ChromaDB advisories and deployment constraints. No migration required. |
+| 19 — Docker and deployment | Not started | Preserve private service boundaries and embedded ChromaDB restrictions; recheck dependencies before deployment. |
+| 20 — Documentation and GitHub handover | Not started | Final deployment instructions and handover remain. |
 
 ## Evidence policy
 

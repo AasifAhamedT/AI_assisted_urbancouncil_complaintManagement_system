@@ -11,7 +11,7 @@ export const errorHandler: ErrorRequestHandler = (error, request, response, _nex
     response.status(413).json({
       error: {
         code: "PAYLOAD_TOO_LARGE",
-        message: "The uploaded file exceeds the configured size limit.",
+        message: "The request body exceeds the configured size limit.",
         requestId: request.requestId
       }
     });
@@ -44,8 +44,8 @@ export const errorHandler: ErrorRequestHandler = (error, request, response, _nex
   console.error("Unhandled request error.", {
     requestId: request.requestId,
     method: request.method,
-    path: request.path,
-    error: error instanceof Error ? error.message : "Unknown error"
+    // Raw exception messages may include SQL values, credentials or complaint text.
+    errorType: error instanceof Error ? error.name : "UnknownError"
   });
 
   response.status(500).json({

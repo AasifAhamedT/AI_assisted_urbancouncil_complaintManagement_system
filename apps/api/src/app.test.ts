@@ -61,6 +61,25 @@ describe("versioned API gateway", () => {
 });
 
 describe("authentication route boundaries", () => {
+  it("keeps malformed and oversized JSON errors traceable", async () => {
+    const { createApp } = await import("./app.js");
+    for (const [body, expectedStatus, code] of [
+      ['{"invalid":', 400, "INVALID_JSON"],
+      [JSON.stringify({ data: "x".repeat(1_100_000) }), 413, "PAYLOAD_TOO_LARGE"]
+    ] as const) {
+      const response = await request(createApp()).post("/api/v1/auth/login")
+        .set("Content-Type", "application/json").set("x-request-id", "parser-test").send(body);
+      expect(response.status).toBe(expectedStatus);
+      expect(response.headers["x-request-id"]).toBe("parser-test");
+      expect(response.body.error).toMatchObject({ code, requestId: "parser-test" });
+    }
+  });
+
+  it.each(["/api/v1/complaints", "/api/v1/gis/markers", "/api/v1/notifications", "/api/v1/reassignments", "/api/v1/admin/departments"])("requires authentication for %s", async (path) => {
+    const { createApp } = await import("./app.js");
+    expect((await request(createApp()).get(path)).status).toBe(401);
+  });
+
   it("rejects attempts to choose a privileged registration role", async () => {
     const { createApp } = await import("./app.js");
     const response = await request(createApp()).post("/api/v1/auth/register").send({

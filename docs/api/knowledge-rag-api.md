@@ -108,7 +108,9 @@ Administrator only. This removes the document's chunks from active retrieval and
 ## Reliability and privacy
 
 - Core complaint operations do not call this module and remain available if RAG fails.
-- Only active indexed chunks can be retrieved.
+- Retrieved chunks must match the active manifest's current version; cited documents are rechecked after generation to reject intervening deactivation or version changes.
+- Internal Python calls require the server-only credential described in [gateway integration](api-gateway-integration.md). Browsers must use the public Express routes.
+- DOCX extraction rejects archives with more than 2,000 entries or more than 50 MB declared uncompressed content, in addition to the upload limit.
 - Model citations are checked against the exact retrieved chunk identifiers.
 - Chat history is kept only in the current React page state and is not written to the complaint databases.
 - Document content, questions, credentials, and generated answers are not written to application logs.

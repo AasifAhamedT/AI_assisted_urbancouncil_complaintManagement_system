@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 5 dependencies are installed and the automated type, build, lint, dependency, and health-test checks pass. Live API database readiness still requires a local least-privilege MySQL account and private `.env` configuration.
+The local development environment is verified through Phase 18, including all six database connections. On a new machine, complete the steps below with private credentials. See the Phase 18 security test report for dependency findings and deployment constraints.
 
 ## Prerequisites
 
@@ -40,7 +40,7 @@ Copy-Item services\rag\.env.example services\rag\.env
 
 In `apps/api/.env`, replace the MySQL credentials and both JWT placeholders. Use two different random JWT secrets containing at least 32 characters. Never paste those secrets into chat or commit any `.env` file.
 
-Gemini keys and model names intentionally remain unconfigured until the AI phase confirms the provider project and supported models.
+For AI and RAG, configure Gemini keys and model names in the respective private Python service environments. Never overwrite an existing configured `.env` with an example; the copy commands above are for first-time setup only.
 
 ## 4. Install and verify TypeScript applications
 
@@ -81,7 +81,19 @@ Verify:
 - `http://localhost:8002/health`
 - `http://localhost:8002/ready`
 
-The Python readiness endpoints report `configuration_required` until Gemini settings are supplied. That is expected in Phase 5.
+The Python readiness endpoints report `configuration_required` until both Gemini settings and internal service authentication are configured.
+
+### Internal service credentials (Phase 18)
+
+After installing npm dependencies and creating the three server `.env` files, run from the repository root:
+
+```powershell
+npm run setup:service-auth
+```
+
+This generates separate random credentials for classification and RAG without printing their values. It pairs API `AI_CLASSIFIER_SERVICE_TOKEN` with classifier `INTERNAL_SERVICE_TOKEN`, and API `RAG_SERVICE_TOKEN` with RAG `INTERNAL_SERVICE_TOKEN`. Existing matching values are preserved; conflicting values stop the script before writing. Credentials must remain in the ignored server `.env` files, never in frontend configuration.
+
+Restart the API and both Python services after setup. Verify both Python `/ready` responses include `service_auth_configured: true`, then check **Administrator → System services**. Missing optional service configuration does not prevent core complaint submission. This step requires no SQL migration. It has already been completed on this development machine.
 
 ## 6. Secret protection
 

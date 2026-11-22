@@ -5,7 +5,7 @@ import pytest
 from app.chunker import TextChunk
 from app.config import Settings
 from app.errors import RagError
-from app.models import GeneratedAnswer
+from app.models import GeneratedAnswer, KnowledgeDocument
 from app.repository import AuthorizedDocumentStore, DocumentManifestRepository
 from app.service import ABSTENTION, RagService
 from app.vector_store import RetrievedChunk
@@ -30,6 +30,15 @@ class FakeProvider:
 
     async def generate(self, question: str, chunks: list[TextChunk]) -> GeneratedAnswer:
         return self.answer
+
+
+async def ingest_test_document(service: RagService, document_id: str | None = None) -> KnowledgeDocument:
+    return await service.ingest(
+        document_id=document_id, title="Service procedure",
+        actor_user_id="10000000-0000-4000-8000-000000000003",
+        original_filename="procedure.txt", media_type="text/plain",
+        content=b"Applications are accepted at the service desk.", version_note=None,
+    )
 
 
 class FakeVectorStore:
@@ -100,14 +109,8 @@ async def test_ingestion_records_ready_version_and_deactivation_removes_vectors(
 @pytest.mark.asyncio
 async def test_query_returns_only_validated_citations(tmp_path: Path) -> None:
     service, provider, vectors = build_service(tmp_path)
-    chunk = TextChunk(
-        id="doc:v1:00001",
-        document_id="20000000-0000-4000-8000-000000000001",
-        document_title="Service procedure",
-        version=1,
-        location="Page 2",
-        text="Applications are accepted at the service desk.",
-    )
+    await ingest_test_document(service)
+    chunk = vectors.chunks[0]
     vectors.matches = [RetrievedChunk(chunk=chunk, distance=0.2)]
     provider.answer = provider.answer.model_copy(update={"cited_chunk_ids": [chunk.id]})
 
@@ -115,20 +118,14 @@ async def test_query_returns_only_validated_citations(tmp_path: Path) -> None:
 
     assert result.abstained is False
     assert result.citations[0].document_title == "Service procedure"
-    assert result.citations[0].location == "Page 2"
+    assert result.citations[0].location == "Text document"
 
 
 @pytest.mark.asyncio
 async def test_query_abstains_for_weak_or_forged_support(tmp_path: Path) -> None:
     service, provider, vectors = build_service(tmp_path)
-    chunk = TextChunk(
-        id="doc:v1:00001",
-        document_id="20000000-0000-4000-8000-000000000001",
-        document_title="Service procedure",
-        version=1,
-        location="Page 2",
-        text="Applications are accepted at the service desk.",
-    )
+    await ingest_test_document(service)
+    chunk = vectors.chunks[0]
     vectors.matches = [RetrievedChunk(chunk=chunk, distance=0.8)]
     weak = await service.query("What is the Mayor's private telephone number?")
     assert weak.abstained is True
@@ -165,3 +162,34 @@ async def test_provider_configuration_is_required_for_ingestion(tmp_path: Path) 
             version_note=None,
         )
     assert raised.value.status_code == 503
+
+
+@pytest.mark.asyncio
+async def test_query_rejects_stale_versions_and_deactivated_document_chunks(tmp_path: Path) -> None:
+    service, provider, vectors = build_service(tmp_path)
+    document = await ingest_test_document(service)
+    old_chunk = vectors.chunks[0]
+    await ingest_test_document(service, document.id)
+    vectors.matches = [RetrievedChunk(chunk=old_chunk, distance=0.1)]
+    provider.answer = provider.answer.model_copy(update={"cited_chunk_ids": [old_chunk.id]})
+    assert (await service.query("Where can I apply?")).abstained is True
+    current_chunk = vectors.chunks[0]
+    service.deactivate(document.id)
+    vectors.matches = [RetrievedChunk(chunk=current_chunk, distance=0.1)]
+    provider.answer = provider.answer.model_copy(update={"cited_chunk_ids": [current_chunk.id]})
+    assert (await service.query("Where can I apply?")).abstained is True
+
+
+@pytest.mark.asyncio
+async def test_deactivation_during_generation_prevents_answer(tmp_path: Path) -> None:
+    service, provider, vectors = build_service(tmp_path)
+    document = await ingest_test_document(service)
+    chunk = vectors.chunks[0]
+    vectors.matches = [RetrievedChunk(chunk=chunk, distance=0.1)]
+
+    async def generate_and_deactivate(question: str, chunks: list[TextChunk]) -> GeneratedAnswer:
+        service.deactivate(document.id)
+        return provider.answer.model_copy(update={"cited_chunk_ids": [chunk.id]})
+
+    provider.generate = generate_and_deactivate  # type: ignore[method-assign]
+    assert (await service.query("Where can I apply?")).abstained is True

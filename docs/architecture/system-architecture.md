@@ -114,6 +114,14 @@ The PlantUML source files in the `diagrams` directory are the architecture basel
 - Phase 17 operational reports use a read-only Complaint-owner reporting interface and Department service metadata to calculate current authorized metrics. They do not write cross-owner data or populate `reporting_db`; snapshots/caches remain deferred until measured load justifies explicit refresh and consistency rules.
 - Official Council workflow, retention, SLA, and department-responsibility details remain `[NEEDS CONFIRMATION]`.
 
+### Phase 18 security decisions
+
+- Internal Python service access requires separate server-only shared credentials in addition to private network placement. Public user authorization remains in Express; the internal credential is not a user role. Health/readiness disclose configuration booleans only.
+- Chroma remains embedded with a fixed collection and explicit application-supplied embeddings. No Chroma HTTP server or caller-controlled embedding configuration is exposed. Outstanding package advisories and topology constraints are recorded in the [Phase 18 report](../testing/phase-18-security-test-report.md).
+- The authorized-document manifest controls RAG eligibility: retrieved chunks must match the current active version, and citations are checked again after generation to handle intervening deactivation/version changes. The current file-backed design assumes a single service process.
+- Browser refresh results apply only to the session that initiated them, preserving logout and account switches during concurrent requests.
+- These changes preserve the six database owners and do not add cross-owner writes or migrations.
+
 ## 8. Alternatives considered
 
 ### Fully independent microservices

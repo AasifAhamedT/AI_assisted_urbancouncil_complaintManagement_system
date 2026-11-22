@@ -104,12 +104,21 @@ export class AuthService {
       ipAddress: context.ipAddress,
       userAgent: context.userAgent
     });
-    await this.repository.rotateRefreshToken({
-      currentTokenId: stored.id,
-      currentUserId: user.id,
-      replacement: replacement.record,
-      revokedByIp: context.ipAddress
-    });
+    try {
+      await this.repository.rotateRefreshToken({
+        currentTokenId: stored.id,
+        currentUserId: user.id,
+        replacement: replacement.record,
+        revokedByIp: context.ipAddress
+      });
+    } catch (error) {
+      // A concurrent replay can be detected by the atomic update, after the
+      // earlier token lookup succeeded. Revoke that family in this case too.
+      if (error instanceof AppError && error.code === "REFRESH_TOKEN_REUSED") {
+        await this.repository.markTokenFamilyAsReused(stored.familyId);
+      }
+      throw error;
+    }
 
     return {
       accessToken: await this.tokens.createAccessToken(toPrincipal(user)),

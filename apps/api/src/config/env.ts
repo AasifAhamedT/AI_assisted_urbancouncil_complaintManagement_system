@@ -36,6 +36,9 @@ const environmentSchema = z.object({
   MAX_KNOWLEDGE_DOCUMENT_BYTES: z.coerce.number().int().positive().max(25_000_000).default(10_000_000),
   AI_CLASSIFIER_BASE_URL: z.string().url(),
   RAG_BASE_URL: z.string().url(),
+  // Empty permits core complaint handling while optional services remain unavailable.
+  AI_CLASSIFIER_SERVICE_TOKEN: z.union([z.literal(""), z.string().min(32)]).default(""),
+  RAG_SERVICE_TOKEN: z.union([z.literal(""), z.string().min(32)]).default(""),
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace"]).default("info")
 });
 

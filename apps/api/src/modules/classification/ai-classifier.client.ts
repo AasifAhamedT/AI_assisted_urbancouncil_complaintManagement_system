@@ -43,6 +43,9 @@ export class AiClassifierClient {
     categories: Category[];
     requestId: string;
   }): Promise<ClassifierRecommendation> {
+    if (!env.AI_CLASSIFIER_SERVICE_TOKEN) {
+      throw new AiClassifierClientError("AI_SERVICE_AUTH_NOT_CONFIGURED", "FAILED", "The AI service connection is not configured.");
+    }
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), env.AI_CLASSIFICATION_TIMEOUT_MS);
     try {
@@ -51,6 +54,7 @@ export class AiClassifierClient {
         headers: {
           "content-type": "application/json",
           accept: "application/json",
+          "x-internal-service-token": env.AI_CLASSIFIER_SERVICE_TOKEN,
           "x-request-id": input.requestId
         },
         body: JSON.stringify({

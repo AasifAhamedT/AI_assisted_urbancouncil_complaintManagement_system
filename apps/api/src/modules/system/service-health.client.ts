@@ -5,7 +5,8 @@ import { z } from "zod";
 const readinessSchema = z.object({
   status: z.enum(["ready", "configuration_required"]),
   service: z.string().min(1).max(100),
-  provider_configured: z.boolean()
+  provider_configured: z.boolean(),
+  service_auth_configured: z.boolean()
 }).strict();
 
 export interface IntegrationHealth {
@@ -50,7 +51,8 @@ export class ServiceHealthClient {
       return {
         service,
         reachable: true,
-        readiness: parsed.data.status,
+        readiness: parsed.data.provider_configured && parsed.data.service_auth_configured
+          ? parsed.data.status : "configuration_required",
         providerConfigured: parsed.data.provider_configured,
         latencyMs: Math.round(performance.now() - started)
       };

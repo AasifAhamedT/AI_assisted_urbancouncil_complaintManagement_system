@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.config import Settings, get_settings
 from app.errors import RagError
+from app.internal_auth import InternalServiceAuthMiddleware
 from app.models import DocumentListResponse, DocumentResponse, QueryRequest, QueryResponse
 from app.request_context import RequestContextMiddleware
 from app.service import RagService, create_rag_service
@@ -17,6 +18,7 @@ app = FastAPI(
     title="Smart Urban Council RAG Service",
     version="0.2.0",
 )
+app.add_middleware(InternalServiceAuthMiddleware)
 app.add_middleware(RequestContextMiddleware)
 
 
@@ -55,9 +57,10 @@ def health() -> dict[str, str]:
 @app.get("/ready", tags=["Operations"])
 def readiness() -> dict[str, str | bool]:
     return {
-        "status": "ready" if settings.provider_configured else "configuration_required",
+        "status": "ready" if settings.provider_configured and len(settings.internal_service_token.get_secret_value()) >= 32 else "configuration_required",
         "service": settings.service_name,
         "provider_configured": settings.provider_configured,
+        "service_auth_configured": len(settings.internal_service_token.get_secret_value()) >= 32,
     }
 
 

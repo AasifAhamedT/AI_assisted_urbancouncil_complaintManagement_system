@@ -14,3 +14,5 @@ uvicorn app.main:app --reload --port 8001
 
 Set `GEMINI_API_KEY` and `GEMINI_CLASSIFICATION_MODEL` only in the ignored local `.env`. Do not commit or send the key through the public API, frontend, Postman collection, or chat.
 
+Before starting, run `npm run setup:service-auth` from the repository root after creating all three server `.env` files and installing npm dependencies. This pairs this service's `INTERNAL_SERVICE_TOKEN` with the API's `AI_CLASSIFIER_SERVICE_TOKEN`. Restart both after configuration. Every path except `/health` and `/ready` requires the server-only `X-Internal-Service-Token` header. Keep this port private and send browser traffic through Express. See [gateway integration](../../docs/api/api-gateway-integration.md).
+

@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     service_host: str = "127.0.0.1"
     service_port: int = Field(default=8001, ge=1, le=65535)
     log_level: str = "INFO"
+    internal_service_token: SecretStr = SecretStr("")
     classifier_provider: str = "gemini"
     gemini_api_key: str = ""
     gemini_classification_model: str = ""

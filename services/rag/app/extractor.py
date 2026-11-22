@@ -67,6 +67,9 @@ class DocumentExtractor:
     def _validate_docx(self, content: bytes) -> None:
         try:
             with ZipFile(BytesIO(content)) as archive:
+                entries = archive.infolist()
+                if len(entries) > 2000 or sum(item.file_size for item in entries) > 50_000_000:
+                    raise RagError(413, "DOCUMENT_EXPANSION_LIMIT", "The expanded document exceeds the processing limit.")
                 names = set(archive.namelist())
                 if "[Content_Types].xml" not in names or "word/document.xml" not in names:
                     raise RagError(415, "DOCUMENT_TYPE_MISMATCH", "The file content is not a valid DOCX document.")

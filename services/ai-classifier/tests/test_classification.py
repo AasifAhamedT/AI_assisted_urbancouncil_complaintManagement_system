@@ -5,6 +5,7 @@ from app.main import app, get_classification_service
 from app.models import ClassificationRequest, ModelRecommendation
 
 CATEGORY_ID = "40000000-0000-4000-8000-000000000001"
+AUTH_HEADERS = {"x-internal-service-token": "phase18-test-internal-token-with-32-characters"}
 
 
 class FakeStrategy:
@@ -48,7 +49,7 @@ def test_classification_returns_validated_allowed_category() -> None:
         response = TestClient(app).post(
             "/v1/classify",
             json=request_body(),
-            headers={"x-request-id": "classification-test"},
+            headers={**AUTH_HEADERS, "x-request-id": "classification-test"},
         )
     finally:
         app.dependency_overrides.clear()
@@ -66,7 +67,7 @@ def test_service_rejects_provider_category_outside_allow_list() -> None:
         FakeStrategy("90000000-0000-4000-8000-000000000009")
     )
     try:
-        response = TestClient(app).post("/v1/classify", json=request_body())
+        response = TestClient(app).post("/v1/classify", json=request_body(), headers=AUTH_HEADERS)
     finally:
         app.dependency_overrides.clear()
 
@@ -81,7 +82,7 @@ def test_request_rejects_duplicate_category_choices() -> None:
         FakeStrategy()
     )
     try:
-        response = TestClient(app).post("/v1/classify", json=body)
+        response = TestClient(app).post("/v1/classify", json=body, headers=AUTH_HEADERS)
     finally:
         app.dependency_overrides.clear()
 

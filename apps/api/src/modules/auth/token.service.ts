@@ -86,7 +86,9 @@ export class TokenService {
 
   async verifyAccessToken(token: string): Promise<AccessClaims> {
     try {
-      const { payload } = await jwtVerify(token, this.accessSecret, { issuer, audience });
+      const { payload } = await jwtVerify(token, this.accessSecret, {
+        issuer, audience, algorithms: ["HS256"], requiredClaims: ["exp", "iat", "sub", "jti"]
+      });
       if (
         payload.type !== "access" ||
         typeof payload.sub !== "string" ||
@@ -111,7 +113,9 @@ export class TokenService {
 
   async verifyRefreshToken(token: string): Promise<RefreshClaims> {
     try {
-      const { payload } = await jwtVerify(token, this.refreshSecret, { issuer, audience });
+      const { payload } = await jwtVerify(token, this.refreshSecret, {
+        issuer, audience, algorithms: ["HS256"], requiredClaims: ["exp", "iat", "sub", "jti"]
+      });
       if (
         payload.type !== "refresh" ||
         typeof payload.sub !== "string" ||

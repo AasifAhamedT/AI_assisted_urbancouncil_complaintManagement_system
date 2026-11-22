@@ -141,7 +141,16 @@ class RagService:
         provider = self._require_provider()
         embedding = await provider.embed_query(question)
         matches = self._vectors.query(embedding, self._settings.top_k_results)
-        eligible = [item for item in matches if item.distance <= self._settings.maximum_retrieval_distance]
+        # Vector deletion/replacement is not atomic with manifest persistence.
+        # The authorized manifest is the authority for current active versions.
+        active_versions = {
+            document.id: document.current_version
+            for document in self._repository.list_documents()
+            if document.is_active and document.current_version is not None
+        }
+        eligible = [item for item in matches
+            if item.distance <= self._settings.maximum_retrieval_distance
+            and active_versions.get(item.chunk.document_id) == item.chunk.version]
         if not eligible:
             return self._abstention(provider)
         generated = await provider.generate(question, [item.chunk for item in eligible])
@@ -149,6 +158,12 @@ class RagService:
         cited_ids = list(dict.fromkeys(generated.cited_chunk_ids))
         if not generated.supported or not cited_ids or any(item not in allowed for item in cited_ids):
             return self._abstention(provider)
+        # A document can be deactivated while generation is awaiting the provider.
+        for chunk_id in cited_ids:
+            chunk = allowed[chunk_id].chunk
+            document = self._repository.get(chunk.document_id)
+            if document is None or not document.is_active or document.current_version != chunk.version:
+                return self._abstention(provider)
         citations = [self._citation(allowed[item]) for item in cited_ids]
         return QueryResponse(
             answer=generated.answer,

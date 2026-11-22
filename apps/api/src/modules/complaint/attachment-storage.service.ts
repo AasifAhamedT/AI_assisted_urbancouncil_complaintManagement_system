@@ -46,7 +46,7 @@ export class AttachmentStorageService {
     content: Buffer;
   }): Promise<{ storageKey: string; checksumSha256: string; sizeBytes: number }> {
     const filename = input.originalFilename.trim();
-    if (!filename || filename.length > 255 || basename(filename) !== filename || filename.includes("\0")) {
+    if (!filename || filename.length > 255 || basename(filename) !== filename || /[\\/\x00-\x1f\x7f]/.test(filename)) {
       throw new AppError(400, "INVALID_ATTACHMENT_FILENAME", "The attachment filename is invalid.");
     }
     if (!Buffer.isBuffer(input.content) || input.content.length === 0) {
@@ -55,7 +55,7 @@ export class AttachmentStorageService {
     if (input.content.length > env.MAX_ATTACHMENT_BYTES) {
       throw new AppError(413, "ATTACHMENT_TOO_LARGE", "The uploaded attachment is too large.");
     }
-    if (!(input.mediaType in mediaTypes)) {
+    if (!Object.hasOwn(mediaTypes, input.mediaType)) {
       throw new AppError(415, "UNSUPPORTED_ATTACHMENT_TYPE", "Only JPEG, PNG, WebP, and PDF files are allowed.");
     }
     const mediaType = input.mediaType as AllowedMediaType;

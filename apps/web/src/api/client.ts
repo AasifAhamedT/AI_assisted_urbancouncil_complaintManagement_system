@@ -57,6 +57,9 @@ const refreshSession = async (): Promise<void> => {
     { refreshToken: session.tokens.refreshToken },
     { timeout: 15_000 }
   );
+  if (sessionStore.get() !== session) {
+    throw new ApiError(401, "SESSION_CHANGED", "Your sign-in session changed. Please try again.");
+  }
   sessionStore.set({ ...session, tokens: response.data.data.tokens });
 };
 
@@ -83,11 +86,16 @@ export const apiRequest = async <T>(
           refreshInFlight = null;
         });
         await refreshInFlight;
-        return await apiRequest<T>(config, false);
-      } catch {
-        sessionStore.clear();
-        throw new ApiError(401, "SESSION_EXPIRED", "Your session expired. Please sign in again.");
+      } catch (refreshError) {
+        const failure = toApiError(refreshError);
+        if ([401, 403, 423].includes(failure.status)) {
+          if (sessionStore.get() === session) sessionStore.clear();
+          throw new ApiError(401, "SESSION_EXPIRED", "Your session expired. Please sign in again.");
+        }
+        throw failure;
       }
+      // A retried request's 403/409/500 is not a failed sign-in refresh.
+      return apiRequest<T>(config, false);
     }
     throw error;
   }
