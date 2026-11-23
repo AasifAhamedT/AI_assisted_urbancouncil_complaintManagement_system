@@ -122,6 +122,14 @@ The PlantUML source files in the `diagrams` directory are the architecture basel
 - Browser refresh results apply only to the session that initiated them, preserving logout and account switches during concurrent requests.
 - These changes preserve the six database owners and do not add cross-owner writes or migrations.
 
+### Phase 19 local demo topology
+
+The owner selected a local project/demo deployment. `infra/compose.yaml` packages nginx/React, Express, MySQL, classifier, and single-worker RAG. Only nginx is published on loopback port 8080; it forwards `/api/` to the private Express service and overwrites forwarding headers. The API trusts one hop in Docker and zero by default in native operation. MySQL is on an internal database network; Python services have outbound provider access but no published ports. Chroma remains embedded, with no separate server.
+
+Named volumes retain the six-schema database, complaint attachments, and combined RAG sources/manifest/vectors. A fresh Docker database is initialized from existing migrations; it does not import or modify native Windows data. A separate, opt-in task creates the demo Administrator. Optional AI readiness does not gate core startup. Private settings are generated in ignored `infra/.env`; image build context excludes private environments and runtime data.
+
+This local Compose topology is runtime-verified: all five services are healthy, the six databases are ready, and synthetic role isolation, AI/RAG workflows, file persistence after container recreation, and browser report downloads passed. Public hosting and production operations remain outside the selected demo scope. See the [deployment guide](../project/docker-deployment.md) and [Phase 19 report](../testing/phase-19-deployment-test-report.md) for evidence and residual limits.
+
 ## 8. Alternatives considered
 
 ### Fully independent microservices

@@ -81,6 +81,10 @@ Expected: `200 OK` with one item per internal Python service. Overall states:
 
 Citizen and Department Account tokens receive `403`; unauthenticated requests receive `401`. This status route does not expose internal base URLs or provider credentials.
 
+## Local Docker reverse proxy (Phase 19)
+
+The Docker web container serves the SPA and forwards `/api/` to the private API on port 4000. It overwrites `X-Forwarded-For`, `X-Forwarded-Proto`, and `X-Forwarded-Host` and clears `Forwarded`. The API's `TRUST_PROXY_HOPS` setting defaults to `0` for native operation and is explicitly `1` in Compose. This preserves per-client login limits behind the one trusted proxy. Do not publish the API port while trusting a proxy hop. No user authorization rules change. Container API routing and role isolation passed runtime checks; direct API regression tests cover forwarded-address rate limiting. The web build receives the public origin only, because request paths already include `/api/v1`.
+
 ## Internal feature authentication (Phase 18)
 
 Every Python HTTP path except `/health` and `/ready`, including `/docs` and `/openapi.json`, requires `X-Internal-Service-Token`. The Express adapters send separate classification/RAG credentials from server environment variables. Python authenticates before parsing request bodies or invoking providers. Missing or incorrect credentials return `401 SERVICE_AUTH_REQUIRED`; an unconfigured service returns `503 SERVICE_AUTH_NOT_CONFIGURED`, with a structured error and request ID.

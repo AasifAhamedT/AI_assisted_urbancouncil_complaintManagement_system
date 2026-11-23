@@ -10,7 +10,7 @@ The local development environment is verified through Phase 18, including all si
 - Standard Windows Python 3.12.10 is installed. The existing `py` launcher does not currently discover it, so the project virtual environments are the reliable entry points.
 - MySQL Server 8.0 (installed and migrations applied).
 - MySQL Workbench (installed).
-- Docker Desktop may remain deferred until the infrastructure phase.
+- Docker Desktop 4.100.0 is installed for the Phase 19 local demo, with Linux Engine 29.9.3 and Compose 5.7.1 verified. The native development workflow does not require Docker. See [Docker demo setup](docker-deployment.md).
 
 ## 1. Install standard Python
 

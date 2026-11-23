@@ -14,6 +14,8 @@ const environmentSchema = z.object({
   API_HOST: z.string().min(1).default("127.0.0.1"),
   API_PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   WEB_ORIGIN: z.string().url().default("http://localhost:5173"),
+  // One hop only for the private API behind our forwarding-header-overwriting proxy.
+  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(1).default(0),
   MYSQL_HOST: z.string().min(1),
   MYSQL_PORT: z.coerce.number().int().min(1).max(65535).default(3306),
   MYSQL_USER: z.string().min(1),

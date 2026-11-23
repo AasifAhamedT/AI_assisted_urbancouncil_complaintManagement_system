@@ -8,6 +8,14 @@
     "packages/*"
   ],
   "scripts": {
+    "docker:setup": "node scripts/configure-docker.mjs",
+    "docker:config": "node scripts/docker-compose.mjs config --quiet",
+    "docker:build": "node scripts/docker-compose.mjs build",
+    "docker:up": "node scripts/docker-compose.mjs up -d --build --wait --wait-timeout 300",
+    "docker:status": "node scripts/docker-compose.mjs ps",
+    "docker:stop": "node scripts/docker-compose.mjs stop",
+    "docker:admin": "node scripts/docker-compose.mjs run --rm bootstrap-admin",
+    "docker:verify": "node scripts/verify-docker.mjs",
     "setup:service-auth": "node scripts/configure-service-auth.mjs",
     "dev:api": "npm run dev --workspace @sucms/api",
     "dev:web": "npm run dev --workspace @sucms/web",

@@ -53,6 +53,8 @@ postman/                Future API collection and environment templates
 
 ## Setup
 
+Phase 19 local Docker demo is installed and verified at http://localhost:8080/login. Role isolation, persistent data, AI/RAG workflows, and CSV/PDF downloads passed. Follow the [Docker demo guide](docs/project/docker-deployment.md) for login credentials and startup commands, and the [verification report](docs/testing/phase-19-deployment-test-report.md) for evidence and residual limits. The Docker database is separate from native MySQL; existing native data is not migrated automatically.
+
 Follow the [Development Environment Setup](docs/project/environment-setup.md). Real `.env` files are local-only and must never be committed.
 
 ## Core documentation

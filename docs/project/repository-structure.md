@@ -36,7 +36,7 @@ Requirements, architecture, database design, decisions, test evidence, and opera
 
 ### `infra`
 
-Reserved for Docker and deployment assets during Phase 19. It is not a place for secrets or developer-specific configuration.
+Contains the Phase 19 Compose stack, Dockerfiles, nginx configuration, fresh-database grants, and a safe environment template. Only the ignored `infra/.env` contains local private Docker settings; it must never be committed or included in build contexts. See the Docker deployment guide for verification status.
 
 ### `postman`
 

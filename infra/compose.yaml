@@ -1,0 +1,166 @@
+name: sucms-demo
+
+x-api-environment: &api-environment
+  NODE_ENV: production
+  API_HOST: 0.0.0.0
+  API_PORT: "4000"
+  WEB_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:8080}
+  TRUST_PROXY_HOPS: "1"
+  MYSQL_HOST: mysql
+  MYSQL_PORT: "3306"
+  MYSQL_USER: sucms_app
+  MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Run npm run docker:setup first}
+  JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?Run npm run docker:setup first}
+  JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?Run npm run docker:setup first}
+  AI_CLASSIFIER_BASE_URL: http://ai-classifier:8001
+  RAG_BASE_URL: http://rag:8002
+  AI_CLASSIFIER_SERVICE_TOKEN: ${AI_CLASSIFIER_SERVICE_TOKEN:?Run npm run docker:setup first}
+  RAG_SERVICE_TOKEN: ${RAG_SERVICE_TOKEN:?Run npm run docker:setup first}
+  ATTACHMENT_STORAGE_PATH: /data/attachments
+
+services:
+  mysql:
+    build:
+      context: ..
+      dockerfile: infra/docker/mysql.Dockerfile
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Run npm run docker:setup first}
+      MYSQL_DATABASE: auth_db
+      MYSQL_USER: sucms_app
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Run npm run docker:setup first}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks: [database]
+    restart: unless-stopped
+    healthcheck:
+      # TCP avoids the temporary initialization server; marker verifies the last migration.
+      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP -h 127.0.0.1 -u sucms_app --batch --skip-column-names -e "SELECT version FROM notification_db.schema_migrations WHERE version = ''010_notification_delivery_guards''" | grep -qx 010_notification_delivery_guards']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  api:
+    image: sucms-demo-api:local
+    build:
+      context: ..
+      dockerfile: infra/docker/api.Dockerfile
+    environment: *api-environment
+    volumes:
+      - complaint-attachments:/data/attachments
+    networks: [gateway, database, integrations]
+    depends_on:
+      mysql:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:4000/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  ai-classifier:
+    build:
+      context: ..
+      dockerfile: infra/docker/python.Dockerfile
+      args: { SERVICE: ai-classifier }
+    environment:
+      INTERNAL_SERVICE_TOKEN: ${AI_CLASSIFIER_SERVICE_TOKEN:?Run npm run docker:setup first}
+      GEMINI_API_KEY: ${CLASSIFIER_GEMINI_API_KEY:-}
+      GEMINI_CLASSIFICATION_MODEL: ${GEMINI_CLASSIFICATION_MODEL:-}
+    networks: [integrations]
+    init: true
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  rag:
+    build:
+      context: ..
+      dockerfile: infra/docker/python.Dockerfile
+      args: { SERVICE: rag }
+    command: [python, -m, uvicorn, app.main:app, --host, 0.0.0.0, --port, "8002", --workers, "1", --no-access-log]
+    environment:
+      INTERNAL_SERVICE_TOKEN: ${RAG_SERVICE_TOKEN:?Run npm run docker:setup first}
+      GEMINI_API_KEY: ${RAG_GEMINI_API_KEY:-}
+      GEMINI_GENERATION_MODEL: ${GEMINI_GENERATION_MODEL:-}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-}
+      CHROMA_PERSIST_DIRECTORY: /data/chroma
+      AUTHORIZED_DOCUMENT_DIRECTORY: /data/documents
+      ANONYMIZED_TELEMETRY: "false"
+    volumes:
+      - rag-data:/data
+    networks: [integrations]
+    init: true
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:8080}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"
+    networks: [gateway]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/healthz]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  bootstrap-admin:
+    image: sucms-demo-api:local
+    profiles: [tools]
+    environment:
+      <<: *api-environment
+      ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-admin@example.test}
+      ADMIN_BOOTSTRAP_NAME: ${ADMIN_BOOTSTRAP_NAME:-Demo Administrator}
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:?Run npm run docker:setup first}
+    command: [node, apps/api/dist/scripts/bootstrap-admin.js]
+    networks: [database]
+    depends_on:
+      mysql:
+        condition: service_healthy
+    init: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+networks:
+  gateway:
+  database:
+    internal: true
+  # Gemini requires outbound HTTPS; no Python ports are published to the host.
+  integrations:
+
+volumes:
+  mysql-data:
+  complaint-attachments:
+  rag-data:
