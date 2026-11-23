@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix
 
-**Status:** Initial Phase 1 baseline. Design components and test-case identifiers will be expanded in later phases.
+**Status:** Phase 1 requirement-group baseline retained below; executed evidence through Phase 19 is indexed afterward. This group-level mapping is not a claim that every individual requirement or quality target has been independently verified.
 
 | Requirement group | Primary actor/component | Planned verification | Planned phase |
 |---|---|---|---|
@@ -21,7 +21,22 @@
 | NFR-UX-001–004 | Frontend | Responsive, keyboard, label, feedback, and language review | 10, 18 |
 | NFR-OPS-001–004 | All services/infrastructure | Health, log, config validation, backup and recovery documentation review | 5, 18–20 |
 
-## Critical security traceability scenarios
+## Executed evidence index (Phase 20 handover)
+
+| Requirement groups | Recorded evidence | Boundary |
+| --- | --- | --- |
+| FR-AUTH, FR-CONF, FR-CMP, FR-WRK | [Phase 18 security/API checks](../testing/phase-18-security-test-report.md), [Department isolation](../testing/department-account-isolation-test-report.md) | Tested routes and fixture data; not a universal proof of authorization |
+| FR-AI | [Phase 12](../testing/phase-12-ai-classification-test-report.md), [Phase 18](../testing/phase-18-security-test-report.md) | Allow-list, fallbacks and human review; synthetic classification examples are not a real-world accuracy benchmark |
+| FR-RAS | [Phase 14](../testing/phase-14-reassignment-test-report.md) | Approval lifecycle and old/new Department access |
+| FR-GIS | [Phase 11](../testing/phase-11-gis-test-report.md) | Scoped locations/maps; Council boundary validation remains unconfirmed |
+| FR-NOT | [Phase 15](../testing/phase-15-notification-test-report.md) | In-app notifications; no external email/SMS delivery claim |
+| FR-RAG | [Phase 16](../testing/phase-16-rag-test-report.md), [Phase 18](../testing/phase-18-security-test-report.md) | Synthetic sources, citations, versions and abstention; no comprehensive production corpus evaluation |
+| FR-REP | [Phase 17](../testing/phase-17-reporting-test-report.md), [Phase 19](../testing/phase-19-deployment-test-report.md) | Scoped reconciliation and CSV/PDF downloads on test data |
+| NFR-SEC, NFR-REL | [Phase 18](../testing/phase-18-security-test-report.md), [Phase 19](../testing/phase-19-deployment-test-report.md) | Security/failure cases and persistence; ChromaDB advisories remain |
+| NFR-PERF | [Phase 18 limitations](../testing/phase-18-security-test-report.md) | No production load or capacity benchmark; do not mark all performance targets verified |
+| NFR-MNT, NFR-UX, NFR-OPS | [Phase 19](../testing/phase-19-deployment-test-report.md), [handover](../project/handover.md) | Types/builds, selected responsive flows and health checks; no complete accessibility certification, restore drill or public deployment |
+
+## Critical security scenarios from the baseline
 
 | Scenario | Requirements covered | Expected result |
 |---|---|---|

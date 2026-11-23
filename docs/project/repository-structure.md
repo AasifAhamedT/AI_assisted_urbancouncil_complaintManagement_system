@@ -2,17 +2,17 @@
 
 ## Monorepo model
 
-The repository keeps the web client, public API, Python AI services, database assets, documentation, and future deployment configuration in one versioned workspace. npm workspaces will manage the TypeScript packages. Python services keep independent virtual environments and dependency manifests because they have different runtime dependencies.
+The repository keeps the web client, public API, Python AI services, database assets, documentation, and local Docker deployment configuration in one versioned workspace. npm workspaces manage the TypeScript applications. Python services keep independent virtual environments and dependency manifests because they have different runtime dependencies.
 
 ## Folder ownership
 
 ### `apps/web`
 
-The React/Vite client. It will contain pages, reusable components, hooks, API clients, actor-aware routes, types, and frontend tests. It must not contain database access or provider secrets.
+The React/Vite client contains pages, reusable components, hooks, API clients, actor-aware routes, types, and frontend tests. It must not contain database access or provider secrets.
 
 ### `apps/api`
 
-The only public application API. It will contain authentication, department, complaint, notification, GIS, reporting, AI-adapter, and RAG-adapter modules. Backend authorization is enforced here even when the frontend hides an action.
+The only public application API contains authentication, department, complaint, notification, GIS, reporting, AI-adapter, and RAG-adapter modules. Backend authorization is enforced here even when the frontend hides an action.
 
 ### `services/ai-classifier`
 
@@ -24,7 +24,7 @@ The FastAPI service for authorized document ingestion, embeddings, retrieval, gr
 
 ### `packages/shared-types`
 
-Framework-neutral TypeScript contracts that are truly shared between the web application and API. Domain logic must not be placed here merely to avoid choosing an owner.
+A placeholder for future framework-neutral TypeScript contracts truly shared between the web application and API. Domain logic must not be placed here merely to avoid choosing an owner.
 
 ### `database`
 
@@ -40,7 +40,7 @@ Contains the Phase 19 Compose stack, Dockerfiles, nginx configuration, fresh-dat
 
 ### `postman`
 
-The versioned `Smart Urban Council API Tests` collection and safe environment template will be added as endpoints are implemented.
+Contains the versioned `Smart Urban Council API Tests` collection, safe environment template, synthetic fixtures and phase verification scripts. Native and Docker scripts target different environments; read each script's documented prerequisites before running it.
 
 ## Dependency direction
 

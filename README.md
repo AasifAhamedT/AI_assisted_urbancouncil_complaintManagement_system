@@ -28,15 +28,15 @@ services/rag/           Python and FastAPI RAG service
 packages/shared-types/  Shared TypeScript contracts
 database/               Migrations and verification queries
 docs/                   Requirements, architecture, database, and project docs
-infra/                  Future Docker/deployment assets
-postman/                Future API collection and environment templates
+infra/                  Local Docker deployment and safe configuration templates
+postman/                API collection, safe environment template and verification scripts
 ```
 
 ## Current status
 
 - Phases 0–2: inspected, documented, and approved.
 - Phase 3: database migrations executed without reported red errors; exact row evidence and ER diagram remain deferred.
-- Phase 4: repository structure initialized; initial commit remains pending.
+- Phase 4: repository structure initialized and committed; later implementation commits are present.
 - Phases 5–7: environment, authentication, and department management implemented and verified.
 - Phase 8: complaint management implemented and verified.
 - Phase 9: API gateway and internal service integration implemented and verified.
@@ -59,6 +59,10 @@ Follow the [Development Environment Setup](docs/project/environment-setup.md). R
 
 ## Core documentation
 
+- [Start Here: Project Handover](docs/project/handover.md)
+- [Demo Walkthrough](docs/project/demo-walkthrough.md)
+- [GitHub Publication Checklist](docs/project/github-handover.md)
+- [Requirements and Verification Evidence](docs/requirements/requirements-traceability-matrix.md)
 - [Software Requirements Specification](docs/requirements/software-requirements-specification.md)
 - [System Architecture](docs/architecture/system-architecture.md)
 - [Database Design](docs/database/database-design.md)
