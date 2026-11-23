@@ -67,4 +67,4 @@ Logs and private evidence may contain sensitive configuration or identifiers. Re
 - Council procedures, boundaries, responsibilities and routing mappings are `[NEEDS CONFIRMATION]`.
 - Repository license selection is `[NEEDS CONFIRMATION]`. No license was invented or applied.
 - Public hosting/TLS and production operations are outside the selected local demo scope.
-- Phase 19 is present in local commit `3496326`. This Phase 20 handover remains in the local working tree until explicitly committed and published. GitHub publication is not claimed complete.
+- Phase 19 and the Phase 20 handover are published on GitHub `main`; [handover commit 445b960](https://github.com/AasifAhamedT/AI_assisted_urbancouncil_complaintManagement_system/commit/445b960e13120d34ae99f757769ba743626e4934) was verified against the remote on 2026-11-23. See the publication checklist for future updates.
