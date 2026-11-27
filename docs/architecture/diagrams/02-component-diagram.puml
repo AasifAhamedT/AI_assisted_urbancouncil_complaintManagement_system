@@ -28,13 +28,15 @@ cloud "OpenStreetMap" as OSM
 Citizen --> Web
 Department --> Web
 Administrator --> Web
-Web --> API : HTTPS / JSON
+Web --> API : REST / JSON via nginx\nlocal HTTP; public HTTPS deferred
 Auth --> MySQL : auth_db
 Dept --> MySQL : department_db
 Complaint --> MySQL : complaint_db
 Notification --> MySQL : notification_db
 GIS --> MySQL : gis_db
-Reporting --> MySQL : reporting_db / owned reads
+Reporting ..> MySQL : reporting_db provisioned\nfor future derived persistence
+Reporting --> Complaint : authorized aggregation interface
+Reporting --> Dept : scoped configuration interface
 Complaint --> Dept : routing interface
 Complaint --> Notification : domain events
 Complaint --> GIS : location interface
@@ -42,7 +44,7 @@ AIAdapter --> AI : REST
 RAGAdapter --> RAG : REST
 AI --> Gemini
 RAG --> Gemini
-RAG --> Chroma
+RAG --> Chroma : embedded, same process\nno Chroma HTTP server
 Web --> OSM : map tiles
 @enduml
 

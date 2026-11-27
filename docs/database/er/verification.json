@@ -1,0 +1,58 @@
+{
+  "tables": 29,
+  "columns": 236,
+  "foreignKeys": 15,
+  "crossDatabaseForeignKeys": 0,
+  "migrationHashesVerified": true,
+  "migrationTableInventoryMatched": true,
+  "migrationColumnInventoryMatched": true,
+  "migrationForeignKeysMatched": true,
+  "diagramPages": 9,
+  "diagramDimensions": [
+    {
+      "name": "00-overview",
+      "width": 1219,
+      "height": 508
+    },
+    {
+      "name": "01-auth",
+      "width": 1064,
+      "height": 373
+    },
+    {
+      "name": "02-department",
+      "width": 632,
+      "height": 640
+    },
+    {
+      "name": "03-complaint-core",
+      "width": 662,
+      "height": 1068
+    },
+    {
+      "name": "04-complaint-decisions",
+      "width": 1083,
+      "height": 648
+    },
+    {
+      "name": "04b-complaint-routing",
+      "width": 712,
+      "height": 606
+    },
+    {
+      "name": "05-notification",
+      "width": 467,
+      "height": 488
+    },
+    {
+      "name": "06-gis",
+      "width": 453,
+      "height": 535
+    },
+    {
+      "name": "07-reporting",
+      "width": 423,
+      "height": 512
+    }
+  ]
+}

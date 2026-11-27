@@ -2,7 +2,7 @@ import axios, { AxiosError, type AxiosRequestConfig } from "axios";
 
 import { webEnv } from "../env";
 import { sessionStore } from "../auth/session-store";
-import type { SessionTokens } from "./types";
+import type { Session, SessionTokens } from "./types";
 
 interface ErrorBody {
   error?: {
@@ -32,7 +32,9 @@ const http = axios.create({
   headers: { Accept: "application/json" }
 });
 
-let refreshInFlight: Promise<void> | null = null;
+export const knowledgeRequestTimeoutMs = 200_000;
+const refreshing = new Map<Session, Promise<void>>();
+const sessionChanged = () => new ApiError(401, "SESSION_CHANGED", "Your sign-in session changed. Please try again.");
 
 const toApiError = (error: unknown): ApiError => {
   if (error instanceof ApiError) return error;
@@ -49,16 +51,14 @@ const toApiError = (error: unknown): ApiError => {
   return new ApiError(0, "UNKNOWN_ERROR", "An unexpected error occurred.");
 };
 
-const refreshSession = async (): Promise<void> => {
-  const session = sessionStore.get();
-  if (!session) throw new ApiError(401, "SESSION_REQUIRED", "Please sign in again.");
+const refreshSession = async (session: Session): Promise<void> => {
   const response = await axios.post<{ data: { tokens: SessionTokens } }>(
     `${webEnv.apiBaseUrl}/api/v1/auth/refresh`,
     { refreshToken: session.tokens.refreshToken },
     { timeout: 15_000 }
   );
   if (sessionStore.get() !== session) {
-    throw new ApiError(401, "SESSION_CHANGED", "Your sign-in session changed. Please try again.");
+    throw sessionChanged();
   }
   sessionStore.set({ ...session, tokens: response.data.data.tokens });
 };
@@ -81,12 +81,20 @@ export const apiRequest = async <T>(
     const error = toApiError(rawError);
     const isAuthRoute = String(config.url ?? "").includes("/auth/");
     if (error.status === 401 && allowRefresh && session && !isAuthRoute) {
+      const current = sessionStore.get();
+      // Token rotation preserves the user object. A new login creates a new one.
+      if (current?.user !== session.user) throw sessionChanged();
       try {
-        refreshInFlight ??= refreshSession().finally(() => {
-          refreshInFlight = null;
-        });
-        await refreshInFlight;
+        if (current === session) {
+          let pending = refreshing.get(session);
+          if (!pending) {
+            pending = refreshSession(session).finally(() => { refreshing.delete(session); });
+            refreshing.set(session, pending);
+          }
+          await pending;
+        }
       } catch (refreshError) {
+        if (sessionStore.get()?.user !== session.user) throw sessionChanged();
         const failure = toApiError(refreshError);
         if ([401, 403, 423].includes(failure.status)) {
           if (sessionStore.get() === session) sessionStore.clear();
@@ -94,6 +102,7 @@ export const apiRequest = async <T>(
         }
         throw failure;
       }
+      if (sessionStore.get()?.user !== session.user) throw sessionChanged();
       // A retried request's 403/409/500 is not a failed sign-in refresh.
       return apiRequest<T>(config, false);
     }

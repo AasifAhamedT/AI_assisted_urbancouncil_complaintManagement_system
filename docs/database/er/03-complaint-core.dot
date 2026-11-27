@@ -1,0 +1,79 @@
+digraph er { graph [bgcolor="transparent",rankdir=LR,nodesep=0.45,ranksep=1.0,pad=0.25,outputorder=edgesfirst]; node [shape=plain,fontname="Arial",fontsize=11]; edge [fontname="Arial",fontsize=10,color="#5d7570",arrowsize=0.7];
+"complaint_db.complaints" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>complaints</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">UQ</FONT></TD><TD PORT="reference_number" ALIGN="LEFT" BGCOLOR="#f0f5f4">reference_number</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(30)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="citizen_user_id" ALIGN="LEFT" BGCOLOR="white">citizen_user_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="category_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">category_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="assigned_department_id" ALIGN="LEFT" BGCOLOR="white">assigned_department_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="title" ALIGN="LEFT" BGCOLOR="#f0f5f4">title</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(200)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="description" ALIGN="LEFT" BGCOLOR="white">description</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">text</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="priority" ALIGN="LEFT" BGCOLOR="#f0f5f4">priority</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(20)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="status" ALIGN="LEFT" BGCOLOR="white">status</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(30)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="classification_state" ALIGN="LEFT" BGCOLOR="#f0f5f4">classification_state</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(30)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="classification_review_required" ALIGN="LEFT" BGCOLOR="white">classification_review_required</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">tinyint(1)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="version" ALIGN="LEFT" BGCOLOR="#f0f5f4">version</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">int unsigned</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="submitted_at" ALIGN="LEFT" BGCOLOR="white">submitted_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="resolved_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">resolved_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="closed_at" ALIGN="LEFT" BGCOLOR="white">closed_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">created_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="updated_at" ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"complaint_db.complaint_attachments" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>complaint_attachments</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">FK</FONT></TD><TD PORT="complaint_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">complaint_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="uploaded_by_user_id" ALIGN="LEFT" BGCOLOR="white">uploaded_by_user_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="original_filename" ALIGN="LEFT" BGCOLOR="#f0f5f4">original_filename</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(255)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">UQ</FONT></TD><TD PORT="storage_key" ALIGN="LEFT" BGCOLOR="white">storage_key</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(500)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="media_type" ALIGN="LEFT" BGCOLOR="#f0f5f4">media_type</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(150)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="size_bytes" ALIGN="LEFT" BGCOLOR="white">size_bytes</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">bigint unsigned</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="checksum_sha256" ALIGN="LEFT" BGCOLOR="#f0f5f4">checksum_sha256</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(64)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="scan_status" ALIGN="LEFT" BGCOLOR="white">scan_status</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(20)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="is_active" ALIGN="LEFT" BGCOLOR="#f0f5f4">is_active</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">tinyint(1)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"complaint_db.complaint_status_history" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>complaint_status_history</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">FK</FONT></TD><TD PORT="complaint_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">complaint_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="previous_status" ALIGN="LEFT" BGCOLOR="white">previous_status</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(30) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="new_status" ALIGN="LEFT" BGCOLOR="#f0f5f4">new_status</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(30)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="changed_by_user_id" ALIGN="LEFT" BGCOLOR="white">changed_by_user_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="reason" ALIGN="LEFT" BGCOLOR="#f0f5f4">reason</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(1000) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="changed_at" ALIGN="LEFT" BGCOLOR="white">changed_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"complaint_db.complaint_actions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>complaint_actions</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">FK</FONT></TD><TD PORT="complaint_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">complaint_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="actor_user_id" ALIGN="LEFT" BGCOLOR="white">actor_user_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="actor_department_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">actor_department_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="action_type" ALIGN="LEFT" BGCOLOR="white">action_type</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(50)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="note" ALIGN="LEFT" BGCOLOR="#f0f5f4">note</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">text</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="visibility" ALIGN="LEFT" BGCOLOR="white">visibility</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(20)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">created_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"complaint_db.information_requests" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>information_requests</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">FK</FONT></TD><TD PORT="complaint_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">complaint_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="requested_by_user_id" ALIGN="LEFT" BGCOLOR="white">requested_by_user_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="request_text" ALIGN="LEFT" BGCOLOR="#f0f5f4">request_text</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">text</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="status" ALIGN="LEFT" BGCOLOR="white">status</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(20)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="response_text" ALIGN="LEFT" BGCOLOR="#f0f5f4">response_text</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">text ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="responded_by_user_id" ALIGN="LEFT" BGCOLOR="white">responded_by_user_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="requested_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">requested_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="responded_at" ALIGN="LEFT" BGCOLOR="white">responded_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="closed_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">closed_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3) ?</FONT></TD></TR>
+  </TABLE>>];
+"complaint_db.schema_migrations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>schema_migrations</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="version" ALIGN="LEFT" BGCOLOR="white">version</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(100)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="applied_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">applied_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"complaint_db.complaints":e -> "complaint_db.complaint_attachments":w [label="complaint_id\n1 : 0..*",tooltip="fk_attachments_complaint: complaint_id; ON DELETE RESTRICT"];
+"complaint_db.complaints":e -> "complaint_db.complaint_status_history":w [label="complaint_id\n1 : 0..*",tooltip="fk_status_history_complaint: complaint_id; ON DELETE RESTRICT"];
+"complaint_db.complaints":e -> "complaint_db.complaint_actions":w [label="complaint_id\n1 : 0..*",tooltip="fk_actions_complaint: complaint_id; ON DELETE RESTRICT"];
+"complaint_db.complaints":e -> "complaint_db.information_requests":w [label="complaint_id\n1 : 0..*",tooltip="fk_information_requests_complaint: complaint_id; ON DELETE RESTRICT"];
+}

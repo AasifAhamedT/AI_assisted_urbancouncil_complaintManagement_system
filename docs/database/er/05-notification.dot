@@ -1,0 +1,41 @@
+digraph er { graph [bgcolor="transparent",rankdir=LR,nodesep=0.45,ranksep=1.0,pad=0.25,outputorder=edgesfirst]; node [shape=plain,fontname="Arial",fontsize=11]; edge [fontname="Arial",fontsize=10,color="#5d7570",arrowsize=0.7];
+graph [pack=true,packmode="array_u2"];
+"notification_db.notification_dispatch_failures" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>notification_dispatch_failures</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="event_type" ALIGN="LEFT" BGCOLOR="#f0f5f4">event_type</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(80)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="aggregate_id" ALIGN="LEFT" BGCOLOR="white">aggregate_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="failure_code" ALIGN="LEFT" BGCOLOR="#f0f5f4">failure_code</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(100)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="request_id" ALIGN="LEFT" BGCOLOR="white">request_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(100) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="failed_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">failed_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="resolved_at" ALIGN="LEFT" BGCOLOR="white">resolved_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3) ?</FONT></TD></TR>
+  </TABLE>>];
+"notification_db.notification_preferences" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>notification_preferences</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">UQ, EXT</FONT></TD><TD PORT="user_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">user_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="in_app_enabled" ALIGN="LEFT" BGCOLOR="white">in_app_enabled</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">tinyint(1)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="email_enabled" ALIGN="LEFT" BGCOLOR="#f0f5f4">email_enabled</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">tinyint(1)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="sms_enabled" ALIGN="LEFT" BGCOLOR="white">sms_enabled</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">tinyint(1)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">created_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="updated_at" ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"notification_db.notifications" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>notifications</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="recipient_user_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">recipient_user_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="complaint_id" ALIGN="LEFT" BGCOLOR="white">complaint_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="event_type" ALIGN="LEFT" BGCOLOR="#f0f5f4">event_type</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(80)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">UQ</FONT></TD><TD PORT="deduplication_key" ALIGN="LEFT" BGCOLOR="white">deduplication_key</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(255) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="title" ALIGN="LEFT" BGCOLOR="#f0f5f4">title</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(200)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="message" ALIGN="LEFT" BGCOLOR="white">message</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">text</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="metadata" ALIGN="LEFT" BGCOLOR="#f0f5f4">metadata</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">json ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="read_at" ALIGN="LEFT" BGCOLOR="white">read_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">created_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"notification_db.schema_migrations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>schema_migrations</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="version" ALIGN="LEFT" BGCOLOR="white">version</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(100)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="applied_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">applied_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+}

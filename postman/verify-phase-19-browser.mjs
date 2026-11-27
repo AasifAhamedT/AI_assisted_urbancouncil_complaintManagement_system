@@ -21,6 +21,9 @@ async function signIn(email, password, viewport = { width: 1440, height: 1000 })
   const context = await browser.newContext({ viewport, acceptDownloads: true });
   const page = await context.newPage();
   page.on("pageerror", () => errors.push("uncaught page error"));
+  page.on("console", message => {
+    if (message.type() === "error" && /Content Security Policy/i.test(message.text())) errors.push("browser policy violation");
+  });
   page.on("request", request => {
     if (request.url().includes("/api/v1/api/v1/")) errors.push("duplicated API prefix");
   });
@@ -34,7 +37,8 @@ async function signIn(email, password, viewport = { width: 1440, height: 1000 })
 try {
   step = "administrator sign-in and reports";
   const { page, context } = await signIn(env.ADMIN_BOOTSTRAP_EMAIL, env.ADMIN_BOOTSTRAP_PASSWORD);
-  await page.goto(`${env.PUBLIC_ORIGIN}/reports`);
+  const reportsPage = await page.goto(`${env.PUBLIC_ORIGIN}/reports`);
+  assert.ok(reportsPage?.headers()["content-security-policy"]?.includes("script-src 'self'"));
   await page.getByRole("heading", { name: "Reports and analytics" }).waitFor();
   await page.getByRole("button", { name: "Download CSV", exact: true }).waitFor();
   await page.waitForFunction(() => [...document.querySelectorAll("button")].some(b => b.textContent.includes("Download CSV") && !b.disabled));
@@ -86,6 +90,22 @@ try {
     else await rolePage.getByText("No matching complaints", { exact: true }).waitFor();
     await rolePage.screenshot({ path: resolve(output, `${role.toLowerCase().replaceAll(" ", "-")}-complaints.png`), fullPage: true });
     results.push(`${role} browser list contained ${expectedCount} authorized complaints`);
+    if (role === "Citizen") {
+      step = "citizen mobile complaint form and map under browser policy";
+      await rolePage.setViewportSize({ width: 390, height: 844 });
+      // Verify the browser request and referrer without relying on the public tile server.
+      await rolePage.route("https://tile.openstreetmap.org/**", route => route.fulfill({
+        contentType: "image/png",
+        body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jcBAAAAAASUVORK5CYII=", "base64")
+      }));
+      const tile = rolePage.waitForRequest(request => request.url().startsWith("https://tile.openstreetmap.org/"));
+      await rolePage.goto(`${env.PUBLIC_ORIGIN}/complaints/new`);
+      assert.equal((await tile).headers().referer, `${env.PUBLIC_ORIGIN}/`);
+      await rolePage.locator(".leaflet-map").click({ position: { x: 115, y: 95 } });
+      assert.ok(await rolePage.getByLabel("Latitude").inputValue());
+      assert.ok(await rolePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      results.push("Citizen mobile complaint form and map interaction passed with the browser policy enabled");
+    }
     await roleContext.close();
   }
   assert.equal(errors.length, 0, "Browser errors observed");

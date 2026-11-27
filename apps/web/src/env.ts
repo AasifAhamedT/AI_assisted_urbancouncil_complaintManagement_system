@@ -1,13 +1,12 @@
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+const configuredApiOrigin = import.meta.env.VITE_API_BASE_URL;
 
-if (!apiBaseUrl) {
-  throw new Error("VITE_API_BASE_URL is required.");
-}
-
-try {
-  new URL(apiBaseUrl);
-} catch {
-  throw new Error("VITE_API_BASE_URL must be a valid absolute URL.");
+let apiBaseUrl = "";
+if (configuredApiOrigin) {
+  const url = new URL(configuredApiOrigin);
+  if (!/^https?:$/.test(url.protocol) || url.href !== `${url.origin}/`) {
+    throw new Error("VITE_API_BASE_URL must be an HTTP or HTTPS origin.");
+  }
+  apiBaseUrl = url.origin;
 }
 
 export const webEnv = Object.freeze({

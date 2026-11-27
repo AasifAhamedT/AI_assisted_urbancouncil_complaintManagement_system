@@ -3,12 +3,12 @@
 ## Smart Urban Council Complaint Management System
 
 **Phase:** 2 — System Architecture and Diagrams  
-**Status:** Draft for project-owner approval  
+**Status:** Implemented local-demo architecture; diagrams updated against code on 2026-11-23
 **Requirements baseline:** Phase 1 approved  
 
 ## 1. Architectural approach
 
-The system will use a modular service-oriented monorepo. The React frontend communicates with one public Node.js/Express API. Internally, the Node.js application is divided into modules with explicit responsibilities and data ownership. AI classification and RAG remain independent Python/FastAPI services because they have distinct dependencies, scaling behavior, and failure modes.
+The system uses a modular service-oriented monorepo. The React frontend communicates with one public Node.js/Express API. Internally, the Node.js application is divided into modules with explicit responsibilities and data ownership. AI classification and RAG remain independent Python/FastAPI services because they have distinct dependencies, scaling behavior, and failure modes.
 
 This approach provides service boundaries without requiring the operational complexity of deploying every business module as an independent microservice at the beginning. The internal contracts can later become network APIs if scale or organizational needs justify that change.
 
@@ -41,7 +41,7 @@ The RAG Service owns document extraction, chunking, embedding, retrieval, ground
 
 ### 2.4 Logical database ownership
 
-One MySQL Server will host six logical databases. Each module owns its database and no cross-database foreign keys are planned. Cross-service identifiers are stored as opaque identifiers and validated through service interfaces where necessary.
+One MySQL Server hosts six logical databases. Each module owns its database and there are no cross-database foreign keys. Cross-service identifiers are stored as opaque identifiers and validated through service interfaces where necessary.
 
 ### 2.5 Synchronous-first integration
 
@@ -59,7 +59,7 @@ The initial system uses REST and in-process service calls. Internal domain event
 | RAG | Python, FastAPI, Pydantic, Gemini, ChromaDB | Authorized-document retrieval and grounded answers |
 | GIS presentation | OpenStreetMap, React Leaflet | Location selection and authorized map display |
 | Testing | Vitest/Jest as appropriate, Pytest, Postman | Unit, integration, authorization, and API verification |
-| Deployment | Docker and Docker Compose, later phase | Reproducible local and deployment environments |
+| Deployment | Docker and Docker Compose | Verified isolated local demo; public production hosting deferred |
 
 ## 4. Security architecture
 
@@ -85,11 +85,15 @@ The initial system uses REST and in-process service calls. Internal domain event
 
 The PlantUML source files in the `diagrams` directory are the architecture baseline.
 
+Open the [ready-made architecture images and PDF](diagrams/README.md) to view all 13 diagrams without converting source code. The separate [ER diagram set](../database/er/README.md) documents the physical database schema.
+
+The rendered use-case diagram explicitly marks separate action-note and information-request response workflows as planned/schema-only. Their tables do not establish implemented API/UI functionality. Submission diagrams show the current early `201` response and in-process classification scheduling, separate GIS/upload requests, required Administrator classification review, and backend mapping ownership. They do not claim a durable queue or automatic AI approval.
+
 | Diagram | Purpose |
 |---|---|
 | `01-system-context.puml` | Shows actors and external systems around the platform. |
 | `02-component-diagram.puml` | Shows frontend, backend modules, Python services, and owned stores. |
-| `03-deployment-diagram.puml` | Shows the planned container/deployment topology. |
+| `03-deployment-diagram.puml` | Shows the verified local Docker topology. |
 | `04-use-case-diagram.puml` | Maps the three actors to major system capabilities. |
 | `05-complaint-activity.puml` | Describes end-to-end complaint submission and routing. |
 | `06-complaint-sequence.puml` | Describes service interaction during submission. |

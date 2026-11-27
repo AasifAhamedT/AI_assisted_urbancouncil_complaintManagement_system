@@ -35,7 +35,7 @@ postman/                API collection, safe environment template and verificati
 ## Current status
 
 - Phases 0–2: inspected, documented, and approved.
-- Phase 3: database migrations executed without reported red errors; exact row evidence and ER diagram remain deferred.
+- Phase 3: schema implemented through migration 010. The complete ER diagrams were checked against all 29 tables, 236 columns and 15 foreign keys; historical initial-migration row evidence remains deferred.
 - Phase 4: repository structure initialized and committed; later implementation commits are present.
 - Phases 5–7: environment, authentication, and department management implemented and verified.
 - Phase 8: complaint management implemented and verified.
@@ -61,11 +61,14 @@ Follow the [Development Environment Setup](docs/project/environment-setup.md). R
 
 - [Start Here: Project Handover](docs/project/handover.md)
 - [Demo Walkthrough](docs/project/demo-walkthrough.md)
+- [Production Readiness Checklist](docs/project/production-readiness.md)
 - [GitHub Publication Checklist](docs/project/github-handover.md)
 - [Requirements and Verification Evidence](docs/requirements/requirements-traceability-matrix.md)
 - [Software Requirements Specification](docs/requirements/software-requirements-specification.md)
 - [System Architecture](docs/architecture/system-architecture.md)
+- [Architecture Diagrams: Images and PDF](docs/architecture/diagrams/README.md)
 - [Database Design](docs/database/database-design.md)
+- [Verified ER Diagrams and PDF](docs/database/er/README.md)
 - [Repository Structure](docs/project/repository-structure.md)
 - [Phase Status](docs/project/phase-status.md)
 - [Authentication API](docs/api/authentication-api.md)

@@ -1,0 +1,56 @@
+digraph er { graph [bgcolor="transparent",rankdir=LR,nodesep=0.45,ranksep=1.0,pad=0.25,outputorder=edgesfirst]; node [shape=plain,fontname="Arial",fontsize=11]; edge [fontname="Arial",fontsize=10,color="#5d7570",arrowsize=0.7];
+"department_db.categories" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>categories</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">UQ</FONT></TD><TD PORT="code" ALIGN="LEFT" BGCOLOR="#f0f5f4">code</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(60)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">UQ</FONT></TD><TD PORT="name" ALIGN="LEFT" BGCOLOR="white">name</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(120)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="description" ALIGN="LEFT" BGCOLOR="#f0f5f4">description</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">text ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="is_active" ALIGN="LEFT" BGCOLOR="white">is_active</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">tinyint(1)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="created_by_user_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">created_by_user_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="updated_by_user_id" ALIGN="LEFT" BGCOLOR="white">updated_by_user_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">created_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="updated_at" ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"department_db.category_department_mappings" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>category_department_mappings</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">UQ, FK</FONT></TD><TD PORT="category_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">category_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">FK</FONT></TD><TD PORT="department_id" ALIGN="LEFT" BGCOLOR="white">department_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="effective_from" ALIGN="LEFT" BGCOLOR="#f0f5f4">effective_from</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="is_active" ALIGN="LEFT" BGCOLOR="white">is_active</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">tinyint(1)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="created_by_user_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">created_by_user_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="updated_by_user_id" ALIGN="LEFT" BGCOLOR="white">updated_by_user_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">created_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="updated_at" ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"department_db.department_account_mappings" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>department_account_mappings</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">UQ, EXT</FONT></TD><TD PORT="user_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">user_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">UQ, FK</FONT></TD><TD PORT="department_id" ALIGN="LEFT" BGCOLOR="white">department_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="is_active" ALIGN="LEFT" BGCOLOR="#f0f5f4">is_active</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">tinyint(1)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="assigned_by_user_id" ALIGN="LEFT" BGCOLOR="white">assigned_by_user_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="assigned_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">assigned_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="deactivated_at" ALIGN="LEFT" BGCOLOR="white">deactivated_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3) ?</FONT></TD></TR>
+  </TABLE>>];
+"department_db.departments" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>departments</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">UQ</FONT></TD><TD PORT="code" ALIGN="LEFT" BGCOLOR="#f0f5f4">code</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(60)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">UQ</FONT></TD><TD PORT="name" ALIGN="LEFT" BGCOLOR="white">name</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(150)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="description" ALIGN="LEFT" BGCOLOR="#f0f5f4">description</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">text ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="is_active" ALIGN="LEFT" BGCOLOR="white">is_active</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">tinyint(1)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="created_by_user_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">created_by_user_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="updated_by_user_id" ALIGN="LEFT" BGCOLOR="white">updated_by_user_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">created_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="updated_at" ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"department_db.schema_migrations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>schema_migrations</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="version" ALIGN="LEFT" BGCOLOR="white">version</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(100)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="applied_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">applied_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"department_db.categories":e -> "department_db.category_department_mappings":w [label="category_id\n1 : 0..1",tooltip="fk_category_mapping_category: category_id; ON DELETE RESTRICT"];
+"department_db.departments":e -> "department_db.category_department_mappings":w [label="department_id\n1 : 0..*",tooltip="fk_category_mapping_department: department_id; ON DELETE RESTRICT"];
+"department_db.departments":e -> "department_db.department_account_mappings":w [label="department_id\n1 : 0..1",tooltip="fk_department_account_department: department_id; ON DELETE RESTRICT"];
+}

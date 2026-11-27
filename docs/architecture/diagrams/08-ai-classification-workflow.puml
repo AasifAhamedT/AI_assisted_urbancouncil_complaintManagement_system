@@ -1,35 +1,33 @@
 @startuml
-title AI Classification and Human Review
+title AI Classification and Required Human Review
 skinparam shadowing false
-
 start
-:Backend loads active categories;
-:Send necessary complaint text and allow-list;
-:Gemini produces structured response;
-if (Valid JSON and Pydantic schema?) then (yes)
-  if (Category exists and is active?) then (yes)
+:Complaint already durably saved\nclassification_review_required = true;
+:Load active category allow-list;
+if (Categories available?) then (yes)
+  :Call authenticated classifier with complaint text;
+  if (Provider response valid and category allowed?) then (yes)
     :Store original recommendation, explanation,\nconfidence and ambiguity;
-    if (Human review required by policy?) then (yes)
-      :Administrator approves or overrides;
-      :Record final category and audit reason;
-    else (no)
-      :Apply recommendation under approved policy;
-    endif
-    :Backend loads configured mapping;
-    if (Active mapping exists?) then (yes)
-      :Assign mapped department;
-    else (no)
-      :Queue administrator routing review;
-    endif
+    :Mark RECOMMENDED\npreserve current assignment;
   else (no)
-    :Reject unsupported category;
-    :Queue administrator classification review;
+    :Store provider/schema failure\nmark FAILED or MANUAL_REVIEW;
   endif
 else (no)
-  :Record provider/schema failure;
-  :Queue administrator classification review;
+  :Record NO_ACTIVE_CATEGORIES\nmanual review;
 endif
-:Complaint remains durably stored throughout;
+:Administrator approves, overrides or manually classifies;
+:Require reason for override/manual decision\ncheck complaint version and active category mapping;
+if (Review and mapping valid?) then (yes)
+  :Transaction: append review record, apply final category,\nassign mapped department, increment version and history;
+  :Clear review-required flag\nmark APPROVED;
+  :Queue final-assignment notifications;
+else (no)
+  :Return validation/conflict error\nkeep review pending and saved complaint;
+endif
 stop
+note right
+  Gemini never selects the department.
+  There is no automatic approval branch in current code.
+  Original AI recommendations remain separate from reviews.
+end note
 @enduml
-

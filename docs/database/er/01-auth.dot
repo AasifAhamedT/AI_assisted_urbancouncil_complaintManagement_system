@@ -1,0 +1,49 @@
+digraph er { graph [bgcolor="transparent",rankdir=LR,nodesep=0.45,ranksep=1.0,pad=0.25,outputorder=edgesfirst]; node [shape=plain,fontname="Arial",fontsize=11]; edge [fontname="Arial",fontsize=10,color="#5d7570",arrowsize=0.7];
+"auth_db.refresh_tokens" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>refresh_tokens</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">FK</FONT></TD><TD PORT="user_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">user_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">UQ</FONT></TD><TD PORT="token_hash" ALIGN="LEFT" BGCOLOR="white">token_hash</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(64)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="family_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">family_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="expires_at" ALIGN="LEFT" BGCOLOR="white">expires_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="revoked_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">revoked_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">FK</FONT></TD><TD PORT="replaced_by_token_id" ALIGN="LEFT" BGCOLOR="white">replaced_by_token_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="reuse_detected_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">reuse_detected_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="created_by_ip" ALIGN="LEFT" BGCOLOR="white">created_by_ip</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(45) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="revoked_by_ip" ALIGN="LEFT" BGCOLOR="#f0f5f4">revoked_by_ip</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(45) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="user_agent" ALIGN="LEFT" BGCOLOR="white">user_agent</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(500) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">created_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"auth_db.roles" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>roles</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">UQ</FONT></TD><TD PORT="code" ALIGN="LEFT" BGCOLOR="#f0f5f4">code</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(40)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="display_name" ALIGN="LEFT" BGCOLOR="white">display_name</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(100)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="description" ALIGN="LEFT" BGCOLOR="#f0f5f4">description</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(255) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"auth_db.schema_migrations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>schema_migrations</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="version" ALIGN="LEFT" BGCOLOR="white">version</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(100)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="applied_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">applied_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"auth_db.users" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>users</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">FK</FONT></TD><TD PORT="role_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">role_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">UQ</FONT></TD><TD PORT="email" ALIGN="LEFT" BGCOLOR="white">email</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(254)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="password_hash" ALIGN="LEFT" BGCOLOR="#f0f5f4">password_hash</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(255)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="display_name" ALIGN="LEFT" BGCOLOR="white">display_name</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(150)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="phone_number" ALIGN="LEFT" BGCOLOR="#f0f5f4">phone_number</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(30) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="status" ALIGN="LEFT" BGCOLOR="white">status</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(20)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="email_verified_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">email_verified_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="last_login_at" ALIGN="LEFT" BGCOLOR="white">last_login_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="password_changed_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">password_changed_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="token_version" ALIGN="LEFT" BGCOLOR="white">token_version</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">int unsigned</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">created_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="updated_at" ALIGN="LEFT" BGCOLOR="white">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"auth_db.refresh_tokens":e -> "auth_db.refresh_tokens":e [label="replaced_by_token_id\n0..1 : 0..*",tooltip="fk_refresh_tokens_replacement: replaced_by_token_id; ON DELETE SET NULL"];
+"auth_db.users":e -> "auth_db.refresh_tokens":w [label="user_id\n1 : 0..*",tooltip="fk_refresh_tokens_user: user_id; ON DELETE CASCADE"];
+"auth_db.roles":e -> "auth_db.users":w [label="role_id\n1 : 0..*",tooltip="fk_users_role: role_id; ON DELETE RESTRICT"];
+}

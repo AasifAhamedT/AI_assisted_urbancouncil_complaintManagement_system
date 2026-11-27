@@ -3,9 +3,13 @@
 ## Smart Urban Council Complaint Management System
 
 **Phase:** 3 — Database Design  
-**Status:** Draft for project-owner approval  
-**Database engine:** MySQL 8.0.43  
-**Execution status:** SQL prepared but not executed
+**Status:** Implemented schema through migration 010; ER documentation verified 2026-11-23
+
+**Database engine:** MySQL 8.0
+
+**Execution status:** Local Docker initialization and migration ledgers verified in Phase 19; structure rechecked for the ER diagrams
+
+See the [verified ER diagrams and complete schema reference](er/README.md), including the [downloadable PDF](../../output/pdf/sucms-er-diagrams.pdf). The read-only structure check matched all 29 tables, 236 columns and 15 foreign keys to the migrations. No new migration is needed for this documentation.
 
 ## 1. Design principles
 
@@ -31,8 +35,8 @@ UUID strings consume more index space than binary UUIDs, but their clarity is pr
 |---|---|---|
 | `auth_db` | Authentication module | `roles`, `users`, `refresh_tokens`, `schema_migrations` |
 | `department_db` | Department module | `departments`, `categories`, `department_account_mappings`, `category_department_mappings`, `schema_migrations` |
-| `complaint_db` | Complaint module | `complaints`, `complaint_status_history`, `complaint_attachments`, `complaint_actions`, `information_requests`, `ai_recommendations`, `assignment_history`, `reassignment_requests`, `schema_migrations` |
-| `notification_db` | Notification module | `notifications`, `notification_preferences`, `schema_migrations` |
+| `complaint_db` | Complaint module | `complaints`, `complaint_status_history`, `complaint_attachments`, `complaint_actions`, `information_requests`, `ai_recommendations`, `classification_reviews`, `assignment_history`, `reassignment_requests`, `schema_migrations` |
+| `notification_db` | Notification module | `notifications`, `notification_preferences`, `notification_dispatch_failures`, `schema_migrations` |
 | `gis_db` | GIS module | `complaint_locations`, `geographical_areas`, `schema_migrations` |
 | `reporting_db` | Reporting module | `report_snapshots`, `analytics_cache`, `schema_migrations` |
 
@@ -98,9 +102,15 @@ Preserves provider output and validation outcome separately from the final compl
 
 Records initial and changed department assignments, including the reason and responsible actor.
 
+### `classification_reviews`
+
+Migration 008 preserves Administrator review decisions separately from the original AI recommendation. It references its complaint and optionally its recommendation using same-owner foreign keys; final category and reviewer identifiers remain external.
+
 ### `reassignment_requests`
 
 Implements the parallel reassignment lifecycle. Approval does not occur through a status edit alone; application logic updates the request, complaint assignment, and assignment history in one `complaint_db` transaction.
+
+Migration 009 adds the approved destination separately from the suggestion and a generated, unique nullable pending-complaint identifier, enforcing at most one pending reassignment per complaint.
 
 ## 7. `notification_db`
 
@@ -111,6 +121,10 @@ Stores durable in-application notifications for one recipient user. Optional com
 ### `notification_preferences`
 
 Stores per-user channel preferences. Only the in-app channel is initially operational; email and SMS fields prepare configuration without claiming those channels are implemented.
+
+### `notification_dispatch_failures`
+
+Migration 010 adds an event/aggregate failure audit. It also adds a nullable unique deduplication key to `notifications`. User, complaint and aggregate identifiers remain logical external references.
 
 ## 8. `gis_db`
 
@@ -132,7 +146,7 @@ Stores immutable generated report payloads when scheduled or exported reporting 
 
 Stores expiring derived metrics. It is not a source of truth and can be rebuilt from owning services.
 
-The reporting database begins empty. Duplication will be introduced only for a measured reporting need and with documented refresh rules.
+These snapshot/cache tables remain provisioned for future persistence needs. Current live reporting aggregates through service interfaces; the reporting UI and CSV/PDF exports do not imply these tables are populated.
 
 ## 10. Important constraints and indexes
 
@@ -174,11 +188,9 @@ GIS location and notification records are in other databases. Their creation is 
 
 The scripts use `CREATE DATABASE IF NOT EXISTS`, `CREATE TABLE IF NOT EXISTS`, and deterministic seed upserts. They contain no `DROP`, `TRUNCATE`, credential, or user-management statements.
 
-## 13. Planned MySQL Workbench procedure
+## 13. Manual MySQL Workbench procedure for a new native environment
 
-Do not run these scripts until the Phase 3 design is approved.
-
-After approval:
+The existing local demo is already initialized. Do not repeat setup or delete data for the ER diagrams. For a new native environment, after reviewing the target and migration plan:
 
 1. Open MySQL Workbench.
 2. Open the local MySQL 8.0 connection.
@@ -191,13 +203,7 @@ After approval:
 9. Run only the read-only verification queries that will be supplied at execution time.
 10. Do not paste database passwords into source files or chat.
 
-## 14. Phase 3 decisions requiring approval
+## 14. Implemented decisions and remaining confirmation
 
-- [ ] Approve readable `CHAR(36)` UUID identifiers.
-- [ ] Approve email as the initial unique Citizen login identifier.
-- [ ] Approve the proposed complaint priorities: `LOW`, `NORMAL`, `HIGH`, and `URGENT`.
-- [ ] Approve the tables and ownership boundaries.
-- [ ] Approve WGS84 `POINT SRID 4326` location storage.
-- [ ] Approve preparing to execute these migrations manually in Workbench.
-- [ ] Confirm whether migration execution should occur next or be deferred until repository/environment setup.
+The implemented schema uses readable `CHAR(36)` UUIDs, unique email login, the four priorities `LOW`, `NORMAL`, `HIGH` and `URGENT`, six database owners and WGS84 spatial fields. These choices are represented in the migrations and verified ER sheets. Actual Council boundaries, responsibilities and category/department mappings remain `[NEEDS CONFIRMATION]`; this academic schema is not evidence of official Council approval.
 

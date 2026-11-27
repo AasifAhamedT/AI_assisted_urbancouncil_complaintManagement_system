@@ -63,7 +63,8 @@ Logs and private evidence may contain sensitive configuration or identifiers. Re
 - Four distinct ChromaDB advisories remain; embedded-only deployment avoids exposing its HTTP server but does not fix the upstream package. See the Phase 19 report.
 - A backup/restore strategy exists; an actual restore drill and production load testing remain unperformed. Container recreation persistence was verified separately.
 - Python dependencies use bounded ranges, and base-image tags may change. Full OS/image scanning and a fully locked release remain future work.
-- A complete ER diagram and rendered architecture-diagram QA remain deferred. Existing PlantUML sources are provided.
+- The [complete ER diagrams](../database/er/README.md) and [13 architecture diagrams](../architecture/diagrams/README.md) are available as ready-made images/PDFs. Their follow-up files are local until separately published.
+- Separate action-note and information-request response workflows remain schema-only; they have no current API/UI workflow. The architecture use-case sheet now marks these planned features explicitly. Status reasons/history remain implemented.
 - Council procedures, boundaries, responsibilities and routing mappings are `[NEEDS CONFIRMATION]`.
 - Repository license selection is `[NEEDS CONFIRMATION]`. No license was invented or applied.
 - Public hosting/TLS and production operations are outside the selected local demo scope.

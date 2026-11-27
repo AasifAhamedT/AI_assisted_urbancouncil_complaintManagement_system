@@ -16,6 +16,8 @@ COPY apps/api/package.json apps/api/package.json
 COPY apps/web/package.json apps/web/package.json
 RUN npm ci --omit=dev --workspace @sucms/api --include-workspace-root \
     && npm cache clean --force \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
+    && apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /data/attachments && chown node:node /data/attachments
 COPY --from=build /app/apps/api/dist apps/api/dist
 USER node

@@ -8,7 +8,7 @@ start
 :Load active user account;
 if (Credentials valid and account active?) then (yes)
   :Issue short-lived access token;
-  :Issue and persist revocable refresh token record;
+  :Issue refresh token; persist its hash only;
 else (no)
   :Return generic authentication failure;
   stop

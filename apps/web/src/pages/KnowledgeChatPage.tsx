@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 
-import { apiRequest, messageFromError } from "../api/client";
+import { apiRequest, knowledgeRequestTimeoutMs, messageFromError } from "../api/client";
 import type { KnowledgeAnswer } from "../api/types";
 import { ErrorBanner } from "../components/Feedback";
 import { Icon } from "../components/Icon";
@@ -27,6 +27,7 @@ export const KnowledgeChatPage = () => {
       const response = await apiRequest<{ data: { result: KnowledgeAnswer } }>({
         url: "/api/v1/knowledge/query",
         method: "POST",
+        timeout: knowledgeRequestTimeoutMs,
         data: { question: value }
       });
       setExchanges((current) => [...current, { question: value, result: response.data.result }]);

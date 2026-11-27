@@ -8,13 +8,14 @@ actor "Department Account" as Department
 actor Administrator
 
 rectangle System {
-  usecase "Register and authenticate" as UC1
+  usecase "Authenticate" as UC1
+  usecase "Register Citizen account" as Register
   usecase "Submit complaint" as UC2
   usecase "Track own complaints" as UC3
-  usecase "Respond to information request" as UC4
+  usecase "Respond to information request\n(planned; schema only)" as UC4 #FFF0D4
   usecase "Use grounded chatbot" as UC5
   usecase "View assigned complaints" as UC6
-  usecase "Record actions and notes" as UC7
+  usecase "Record separate actions and notes\n(planned; schema only)" as UC7 #FFF0D4
   usecase "Update permitted status" as UC8
   usecase "Request reassignment" as UC9
   usecase "Manage departments and accounts" as UC10
@@ -26,13 +27,14 @@ rectangle System {
 }
 
 Citizen --> UC1
+Citizen --> Register
 Citizen --> UC2
 Citizen --> UC3
-Citizen --> UC4
+Citizen ..> UC4
 Citizen --> UC5
 Department --> UC1
 Department --> UC6
-Department --> UC7
+Department ..> UC7
 Department --> UC8
 Department --> UC9
 Department --> UC14
@@ -43,5 +45,11 @@ Administrator --> UC12
 Administrator --> UC13
 Administrator --> UC14
 Administrator --> UC15
+Administrator --> UC5
+note bottom of System
+  Yellow use cases are not implemented endpoints/UI.
+  Department/Administrator accounts are provisioned, not self-registered.
+  Maps are also available to Citizens within their own complaint scope.
+end note
 @enduml
 

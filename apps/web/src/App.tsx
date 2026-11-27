@@ -1,11 +1,11 @@
-import { Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 
 import { RequireAuth } from "./auth/RequireAuth";
 import { AppShell } from "./layout/AppShell";
-import { AdminSetupPage } from "./pages/AdminSetupPage";
-import { ComplaintDetailPage } from "./pages/ComplaintDetailPage";
+import { LoadingState } from "./components/Feedback";
+import { PageErrorBoundary } from "./components/PageErrorBoundary";
 import { ComplaintListPage } from "./pages/ComplaintListPage";
-import { ComplaintMapPage } from "./pages/ComplaintMapPage";
 import { ClassificationReviewPage } from "./pages/ClassificationReviewPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { FutureFeaturesPage } from "./pages/FutureFeaturesPage";
@@ -13,18 +13,29 @@ import { IntegrationStatusPage } from "./pages/IntegrationStatusPage";
 import { LoginPage } from "./pages/LoginPage";
 import { KnowledgeChatPage } from "./pages/KnowledgeChatPage";
 import { KnowledgeDocumentsPage } from "./pages/KnowledgeDocumentsPage";
-import { NewComplaintPage } from "./pages/NewComplaintPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { NotificationsPage } from "./pages/NotificationsPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { ReassignmentPage } from "./pages/ReassignmentPage";
-import { ReportsPage } from "./pages/ReportsPage";
 
-const ProtectedLayout = () => (
-  <RequireAuth>
-    <AppShell><Outlet /></AppShell>
-  </RequireAuth>
-);
+const AdminSetupPage = lazy(() => import("./pages/AdminSetupPage").then(({ AdminSetupPage }) => ({ default: AdminSetupPage })));
+const ComplaintDetailPage = lazy(() => import("./pages/ComplaintDetailPage").then(({ ComplaintDetailPage }) => ({ default: ComplaintDetailPage })));
+const ComplaintMapPage = lazy(() => import("./pages/ComplaintMapPage").then(({ ComplaintMapPage }) => ({ default: ComplaintMapPage })));
+const NewComplaintPage = lazy(() => import("./pages/NewComplaintPage").then(({ NewComplaintPage }) => ({ default: NewComplaintPage })));
+const ReportsPage = lazy(() => import("./pages/ReportsPage").then(({ ReportsPage }) => ({ default: ReportsPage })));
+
+const ProtectedLayout = () => {
+  const { pathname } = useLocation();
+  return (
+    <RequireAuth>
+      <AppShell>
+        <PageErrorBoundary key={pathname}>
+          <Suspense fallback={<LoadingState label="Loading page" />}><Outlet /></Suspense>
+        </PageErrorBoundary>
+      </AppShell>
+    </RequireAuth>
+  );
+};
 
 export const App = () => (
   <Routes>

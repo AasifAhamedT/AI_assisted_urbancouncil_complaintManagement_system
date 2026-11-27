@@ -1,42 +1,48 @@
 @startuml
-title Complaint Submission Sequence
+title Implemented Complaint Submission Sequence
 skinparam shadowing false
-
 actor Citizen
 participant "React Web" as Web
 participant "Express API" as API
-participant "Auth Policy" as Auth
+participant "Auth / Ownership Policy" as Auth
 participant "Complaint Service" as Complaint
-participant "GIS Service" as GIS
-participant "AI Classifier" as AI
 participant "Department Service" as Dept
-participant "Notification Service" as Notification
-
+participant "Classification Service" as Classification
+participant "FastAPI Classifier" as AI
+participant "GIS Service" as GIS
+participant "Notification Dispatcher" as Notification
 Citizen -> Web : Submit complaint
-Web -> API : POST /complaints + access token
+Web -> API : POST /api/v1/complaints + access token
 API -> Auth : Authenticate and authorize Citizen
-Auth --> API : Trusted principal
-API -> Complaint : Validate and create complaint
-Complaint --> API : Saved complaint + reference
-API -> GIS : Save validated coordinates
-API -> AI : Classify(text, active categories)
-alt valid allowed recommendation
-  AI --> API : Structured recommendation
-  API -> Complaint : Store immutable AI result
-  API -> Dept : Resolve configured category mapping
-  alt active mapping exists
-    Dept --> API : Department identifier
-    API -> Complaint : Record final category and assignment
-  else mapping missing
-    Dept --> API : No active mapping
-    API -> Complaint : Mark administrator review required
-  end
-else AI unavailable or invalid
-  AI --> API : Error / invalid response / timeout
-  API -> Complaint : Record failure and review requirement
+API -> Complaint : Validate and create
+opt Citizen selected a category
+  Complaint -> Dept : Resolve active category mapping
+  Dept --> Complaint : Category and optional department
 end
-API -> Notification : Emit complaint-created event
-API --> Web : 201 Created + reference
-Web --> Citizen : Confirmation
+Complaint -> Complaint : Transaction: complaint + initial history\nand mapped assignment when present
+Complaint --> API : Saved complaint and reference
+API --> Web : 201 Created
+Web --> Citizen : Complaint saved
+API -> Notification : Queue submitted event
+API -> Classification : setImmediate: classify saved complaint
+Classification -> Dept : Load active category allow-list
+Classification -> AI : Authenticated REST: text + allowed categories
+alt valid allowed recommendation
+  AI --> Classification : Structured category recommendation
+  Classification -> Complaint : Persist original recommendation\nmark RECOMMENDED, review still required
+else invalid / unavailable / timeout
+  AI --> Classification : Failure result
+  Classification -> Complaint : Persist failure and review state
+end
+opt Optional location, independent of classification
+  Web -> API : PUT /api/v1/gis/complaints/{id}/location
+  API -> Auth : Enforce complaint ownership
+  API -> GIS : Validate and save location
+  API --> Web : Location saved or safe error
+end
+note over Web,Notification
+  AI scheduling is in-process; no durable worker queue is claimed.
+  Attachments upload separately after creation.
+  Human review and final mapping decisions are shown in diagram 08.
+end note
 @enduml
-

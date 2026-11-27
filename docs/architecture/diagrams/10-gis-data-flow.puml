@@ -11,12 +11,13 @@ participant "Authorization Policy" as Policy
 participant "Complaint Service" as Complaint
 participant "GIS Service" as GIS
 database gis_db
-cloud OpenStreetMap as OSM
+participant "OpenStreetMap Tile Service" as OSM
 
 Citizen -> Map : Select complaint location
 Map -> OSM : Load tiles
-Map -> API : Coordinates with complaint submission
-API -> Policy : Verify Citizen and request context
+Map -> API : Save complaint first; receive complaint ID
+Map -> API : PUT /api/v1/gis/complaints/{id}/location
+API -> Policy : Verify Citizen ownership / Administrator scope
 API -> GIS : Validate and store coordinates
 GIS -> gis_db
 
@@ -32,8 +33,10 @@ group Authorized location retrieval
   GIS --> API : Authorized coordinates only
 end
 
-note bottom
+note over Map,GIS
   A client-supplied department ID never grants access.
+  Map-save failure does not roll back the saved complaint.
+  Citizens can retrieve locations only in their own scope.
 end note
 @enduml
 

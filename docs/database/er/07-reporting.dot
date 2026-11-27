@@ -1,0 +1,32 @@
+digraph er { graph [bgcolor="transparent",rankdir=LR,nodesep=0.45,ranksep=1.0,pad=0.25,outputorder=edgesfirst]; node [shape=plain,fontname="Arial",fontsize=11]; edge [fontname="Arial",fontsize=10,color="#5d7570",arrowsize=0.7];
+graph [pack=true,packmode="array_u2"];
+"reporting_db.analytics_cache" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>analytics_cache</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="cache_key" ALIGN="LEFT" BGCOLOR="white">cache_key</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(255)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="scope_type" ALIGN="LEFT" BGCOLOR="#f0f5f4">scope_type</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(30)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="scope_id" ALIGN="LEFT" BGCOLOR="white">scope_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="payload" ALIGN="LEFT" BGCOLOR="#f0f5f4">payload</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">json</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="source_watermark" ALIGN="LEFT" BGCOLOR="white">source_watermark</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="expires_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">expires_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="white">created_at</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="updated_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">updated_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"reporting_db.report_snapshots" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>report_snapshots</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="white">id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="report_type" ALIGN="LEFT" BGCOLOR="#f0f5f4">report_type</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">varchar(80)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="scope_type" ALIGN="LEFT" BGCOLOR="white">scope_type</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(30)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="scope_id" ALIGN="LEFT" BGCOLOR="#f0f5f4">scope_id</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="period_start" ALIGN="LEFT" BGCOLOR="white">period_start</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="period_end" ALIGN="LEFT" BGCOLOR="#f0f5f4">period_end</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="filters" ALIGN="LEFT" BGCOLOR="white">filters</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">json ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="payload" ALIGN="LEFT" BGCOLOR="#f0f5f4">payload</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">json</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">EXT</FONT></TD><TD PORT="generated_by_user_id" ALIGN="LEFT" BGCOLOR="white">generated_by_user_id</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">char(36) ?</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="generated_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">generated_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+"reporting_db.schema_migrations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#a8bab8">
+  <TR><TD COLSPAN="3" BGCOLOR="#123e39"><FONT COLOR="white"><B>schema_migrations</B></FONT></TD></TR>
+  <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#15665b">PK</FONT></TD><TD PORT="version" ALIGN="LEFT" BGCOLOR="white">version</TD><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#526465">varchar(100)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#15665b"> </FONT></TD><TD PORT="applied_at" ALIGN="LEFT" BGCOLOR="#f0f5f4">applied_at</TD><TD ALIGN="LEFT" BGCOLOR="#f0f5f4"><FONT COLOR="#526465">datetime(3)</FONT></TD></TR>
+  </TABLE>>];
+}

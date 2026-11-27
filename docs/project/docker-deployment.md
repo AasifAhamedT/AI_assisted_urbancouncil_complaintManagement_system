@@ -60,7 +60,7 @@ The generator creates independent random database, JWT, internal-service, and de
 
 Default administrator email is `admin@example.test`. The generated password is the `ADMIN_BOOTSTRAP_PASSWORD` value in **infra/.env**, and the display name is `ADMIN_BOOTSTRAP_NAME`. You may edit these before the first bootstrap. Editing them later does not change the stored account. The native site's previous credentials will not work in the empty Docker database.
 
-Default browser origin is `http://localhost:8080`. If changing the port, update both `WEB_PORT` and `PUBLIC_ORIGIN`, then rebuild the web image. The frontend's API URL is a public build argument; it is not a secret. Keep the origin free of a trailing slash. This stack is loopback-only and is not configured for public HTTPS.
+Default browser origin is `http://localhost:8080`. If changing the port, update both `WEB_PORT` and `PUBLIC_ORIGIN`, then apply the Compose configuration. The bundled frontend uses the browser's origin and nginx proxies `/api/`. `PUBLIC_ORIGIN` configures the API's allowed browser origin. Keep it free of a trailing slash. The demo stack binds to loopback and requires a separate HTTPS edge for public access.
 
 ## 3. Validate, build, and start — manual action after installation
 

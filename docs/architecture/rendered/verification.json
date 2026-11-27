@@ -1,0 +1,86 @@
+{
+  "renderer": "PlantUML 1.2026.10, local Smetana",
+  "jarSha256": "e9bc9e6b2eb715e8c0c929f3dcb5fc1923be13f37599b09c293c66d354e88686",
+  "diagramCount": 13,
+  "statusPolicyMatched": true,
+  "sources": [
+    {
+      "file": "01-system-context.puml",
+      "sha256": "dcbb596212fff18f4d6045044513661234f597076ffc70365ce44218854aa609",
+      "width": 1108,
+      "height": 394
+    },
+    {
+      "file": "02-component-diagram.puml",
+      "sha256": "84983fceb76735b83f8049341f308e295be51de2f467b5753ec7a6cd95061d23",
+      "width": 1367,
+      "height": 669
+    },
+    {
+      "file": "03-deployment-diagram.puml",
+      "sha256": "d2ffafc1024d41c3baba68143fa73882f6f609f7f2cdd8e6b44e21f76081f904",
+      "width": 1119,
+      "height": 756
+    },
+    {
+      "file": "04-use-case-diagram.puml",
+      "sha256": "fde24a46800a0151ffa92f4ea07aeb9b45ed7777dadee89d9e5cd7547eb8e273",
+      "width": 609,
+      "height": 1157
+    },
+    {
+      "file": "05-complaint-activity.puml",
+      "sha256": "b47a058c78a3e0e4d9f02e9f8cdc349ad8cbb59ad46fe1cd84a908bf12845706",
+      "width": 1290,
+      "height": 847
+    },
+    {
+      "file": "06-complaint-sequence.puml",
+      "sha256": "0765f11be59b2bedc92c763d586674b79e3c1868de0ecf0b54ae69f3d8e41462",
+      "width": 1827,
+      "height": 1126
+    },
+    {
+      "file": "07-database-ownership.puml",
+      "sha256": "bd2e61f0cfcd9a567cdd6e63f3958e22f3be4ad66922c012ccb4d597bd280759",
+      "width": 1173,
+      "height": 394
+    },
+    {
+      "file": "08-ai-classification-workflow.puml",
+      "sha256": "0d65529e74fcd6116ee10f91f9710adc43ff6f2b97eb2176025b90381549c042",
+      "width": 937,
+      "height": 1004
+    },
+    {
+      "file": "09-rag-architecture.puml",
+      "sha256": "f793cb33949047186a21a855bba296afeddc07ec971db9934024768c03a8b491",
+      "width": 1173,
+      "height": 837
+    },
+    {
+      "file": "10-gis-data-flow.puml",
+      "sha256": "bf5c3131d5238e079bbc8ffe504ffe2b22d5b3a83a22c8355a2ad5774a2c6c2a",
+      "width": 1513,
+      "height": 769
+    },
+    {
+      "file": "11-auth-authorization-flow.puml",
+      "sha256": "5ff73210e9c323b4e26c30ea58fa18e0f89cd56694682d7f64a270b596ae0788",
+      "width": 1058,
+      "height": 964
+    },
+    {
+      "file": "12-status-workflow.puml",
+      "sha256": "8a5839241bf934c72e9c48d3e304ca23c1905ff39c89f3fec27318aa0023eef8",
+      "width": 945,
+      "height": 674
+    },
+    {
+      "file": "13-reassignment-sequence.puml",
+      "sha256": "0f0a2076f475e9ee1e54ef01ea382239299e3bcf9624c46feef85a586186ceaf",
+      "width": 1248,
+      "height": 741
+    }
+  ]
+}

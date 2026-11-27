@@ -1,0 +1,4 @@
+# Minimum fixed versions for runtime dependencies reported by the image scan.
+certifi>=2026.10.19
+msgpack>=1.2.3
+urllib3>=2.8.0

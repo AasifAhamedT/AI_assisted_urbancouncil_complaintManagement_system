@@ -1,32 +1,34 @@
 @startuml
-title Complaint Submission and Routing Activity
+title Implemented Complaint Submission and Follow-up
 skinparam shadowing false
-
 start
-:Citizen submits validated complaint data;
-:Authenticate Citizen and validate ownership context;
-if (Input and attachments valid?) then (yes)
-  :Create complaint and unique reference;
-  :Store location through GIS interface;
-  :Request AI category recommendation;
-  if (AI response valid and allowed?) then (yes)
-    :Store original AI recommendation;
-    :Select recommended category for review/routing policy;
-    if (Active mapping exists?) then (yes)
-      :Backend resolves assigned department;
-      :Record assignment and history;
+:Authenticate Citizen and validate complaint input;
+if (Input valid?) then (yes)
+  :Resolve optional Citizen-selected category mapping;
+  :Transaction: save complaint, initial status history\nand initial assignment when mapped;
+  :Return 201 Created and complaint reference;
+  fork
+    :Queue in-app submission notification;
+  fork again
+    :Schedule classification after response;
+    :Load active categories and call classifier;
+    if (Valid allowed recommendation?) then (yes)
+      :Store immutable recommendation\nkeep Administrator review required;
     else (no)
-      :Flag for administrator review;
+      :Record failure/manual-review state\nkeep saved complaint;
     endif
-  else (no)
-    :Record classification failure;
-    :Flag for administrator review;
-  endif
-  :Create relevant notifications;
-  :Return complaint reference to Citizen;
+  fork again
+    :Frontend optionally saves location\nthrough separate authorized GIS request;
+    :Attachment uploads use separate\nvalidated complaint attachment requests;
+  end fork
+  :Citizen tracks the saved complaint\nAdministrator reviews classification separately;
 else (no)
   :Return structured validation error;
 endif
 stop
+note right
+  Diagram abstracts independent follow-up work.
+  AI scheduling is in-process, not a durable job queue.
+  GIS/upload/provider failure does not undo submission.
+end note
 @enduml
-

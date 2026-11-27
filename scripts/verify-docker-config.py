@@ -38,7 +38,7 @@ assert "$proxy_add_x_forwarded_for" not in nginx
 assert "proxy_read_timeout 190s;" in nginx
 assert "try_files $uri $uri/ /index.html;" in nginx
 web_build = (root / "infra/docker/web.Dockerfile").read_text(encoding="utf-8")
-assert "ENV VITE_API_BASE_URL=${PUBLIC_ORIGIN}\n" in web_build, "Client paths already include /api/v1"
+assert "PUBLIC_ORIGIN" not in web_build, "The Docker SPA uses the same origin as nginx"
 assert "**/.env*" in (root / ".dockerignore").read_text(encoding="utf-8")
 for service in services.values():
     if "build" in service:

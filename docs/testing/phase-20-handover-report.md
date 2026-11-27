@@ -22,4 +22,4 @@ Application tests were not rerun for documentation-only edits. Existing [Phase 1
 
 ## Deferred items
 
-License selection, complete ER diagram and rendered architecture-diagram QA remain unresolved or deferred; the operating handover records these without marking them complete. Security and operational limitations remain in the Phase 18/19 reports. The owner's selected scope remains a local academic demo; repository publication does not deploy the website publicly.
+License selection remains unresolved. Complete ER and architecture diagram sets were subsequently rendered and verified locally; see the [ER verification report](er-diagram-verification-report.md) and [architecture diagram verification report](architecture-diagram-verification-report.md). Separate action-note and information-response workflows remain planned/schema-only. Publication of these follow-ups is not implied by the earlier handover commit. Security and operational limitations remain in the Phase 18/19 reports. The owner's selected scope remains a local academic demo; repository publication does not deploy the website publicly.

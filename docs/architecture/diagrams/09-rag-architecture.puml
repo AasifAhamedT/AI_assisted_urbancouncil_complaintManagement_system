@@ -13,14 +13,14 @@ component "Chunker" as Chunker
 component "Embedding Adapter" as Embed
 component "Retriever" as Retriever
 component "Grounded Answer Generator" as Generator
-database "ChromaDB" as Chroma
-folder "Authorized Document Store" as Docs
+database "Embedded ChromaDB\ninside RAG process" as Chroma
+folder "RAG-owned source files\nand version manifest" as Docs
 cloud "Gemini APIs" as Gemini
 
 Administrator --> Web : Manage authorized documents
 Web --> API
-API --> Docs : Store versioned document
-API --> RAG : Request ingestion
+API --> RAG : Authenticated ingestion REST\nvalidated bytes + metadata
+RAG --> Docs : Persist source and version manifest
 RAG --> Extractor
 Extractor --> Chunker
 Chunker --> Embed
@@ -33,7 +33,8 @@ API --> RAG
 RAG --> Retriever
 Retriever --> Gemini : Query embedding
 Retriever --> Chroma : Similarity search
-Retriever --> Generator : Relevant chunks + sources
+Docs --> Retriever : Active/current version filter
+Retriever --> Generator : Authorized current chunks + sources
 Generator --> Gemini : Grounded prompt
 Generator --> RAG : Answer or abstention + citations
 RAG --> API
@@ -42,6 +43,8 @@ API --> Web
 note bottom of RAG
   No private complaint database access.
   Unsupported answers must abstain.
+  Current citations are rechecked before returning.
+  Administrator may also test grounded queries.
 end note
 @enduml
 

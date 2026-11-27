@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
-import { apiRequest, messageFromError } from "../api/client";
+import { apiRequest, knowledgeRequestTimeoutMs, messageFromError } from "../api/client";
 import type { KnowledgeDocument } from "../api/types";
 import { EmptyState, ErrorBanner, LoadingState } from "../components/Feedback";
 import { Icon } from "../components/Icon";
@@ -22,7 +22,7 @@ export const KnowledgeDocumentsPage = () => {
     setLoading(true);
     setError("");
     try {
-      const response = await apiRequest<{ data: { documents: KnowledgeDocument[] } }>({ url: "/api/v1/knowledge/documents" });
+      const response = await apiRequest<{ data: { documents: KnowledgeDocument[] } }>({ url: "/api/v1/knowledge/documents", timeout: knowledgeRequestTimeoutMs });
       setDocuments(response.data.documents);
     } catch (requestError) {
       setError(messageFromError(requestError));
@@ -50,6 +50,7 @@ export const KnowledgeDocumentsPage = () => {
       await apiRequest({
         url: path,
         method: "POST",
+        timeout: knowledgeRequestTimeoutMs,
         params: { title: title.trim(), ...(versionNote.trim() ? { versionNote: versionNote.trim() } : {}) },
         headers: { "Content-Type": file.type, "X-Filename": file.name },
         data: file
@@ -69,7 +70,7 @@ export const KnowledgeDocumentsPage = () => {
     if (!window.confirm(`Deactivate “${document.title}”? It will no longer support new answers.`)) return;
     setError("");
     try {
-      await apiRequest({ url: `/api/v1/knowledge/documents/${document.id}/deactivate`, method: "POST" });
+      await apiRequest({ url: `/api/v1/knowledge/documents/${document.id}/deactivate`, method: "POST", timeout: knowledgeRequestTimeoutMs });
       await load();
     } catch (requestError) {
       setError(messageFromError(requestError));

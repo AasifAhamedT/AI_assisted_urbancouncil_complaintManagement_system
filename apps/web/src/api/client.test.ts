@@ -22,6 +22,29 @@ const httpError = (status: number) => new AxiosError("test", "ERR_BAD_RESPONSE",
 beforeEach(() => { vi.clearAllMocks(); mocks.request.mockReset(); mocks.post.mockReset(); mocks.session = original; });
 
 describe("session refresh failure handling", () => {
+  it("does not refresh or replay a request after another account signs in", async () => {
+    mocks.request.mockImplementationOnce(async () => {
+      mocks.session = { ...original, user: { ...original.user, id: "citizen-b" } };
+      throw httpError(401);
+    });
+    await expect(apiRequest({ method: "POST", url: "/api/v1/complaints" })).rejects.toMatchObject({ code: "SESSION_CHANGED" });
+    expect(mocks.post).not.toHaveBeenCalled();
+    expect(mocks.request).toHaveBeenCalledTimes(1);
+  });
+
+  it("reuses tokens that were already rotated when a delayed 401 arrives", async () => {
+    let rejectDelayed!: (error: unknown) => void;
+    mocks.request.mockImplementationOnce(() => new Promise((_resolve, reject) => { rejectDelayed = reject; }));
+    mocks.request.mockRejectedValueOnce(httpError(401)).mockResolvedValue({ data: "ok" });
+    mocks.post.mockResolvedValue({ data: { data: { tokens: { accessToken: "new-access" } } } });
+    const delayed = apiRequest({ url: "/api/v1/complaints" });
+    await expect(apiRequest({ url: "/api/v1/notifications" })).resolves.toBe("ok");
+    rejectDelayed(httpError(401));
+    await expect(delayed).resolves.toBe("ok");
+    expect(mocks.post).toHaveBeenCalledTimes(1);
+    expect(mocks.request).toHaveBeenLastCalledWith(expect.objectContaining({ headers: { Authorization: "Bearer new-access" } }));
+  });
+
   it("preserves a successfully refreshed session when retry returns forbidden", async () => {
     mocks.request.mockRejectedValueOnce(httpError(401)).mockRejectedValueOnce(httpError(403));
     mocks.post.mockResolvedValue({ data: { data: { tokens: { accessToken: "new-access" } } } });
