@@ -8,12 +8,19 @@ import { parse } from "dotenv";
 import { dockerExecutable } from "./docker-path.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const compose = ["compose", "--env-file", "infra/.env", "-f", "infra/compose.yaml"];
-let step = "load local demo settings";
+const args = process.argv.slice(2);
+if (args.some(arg => arg !== "--staging")) throw new Error("Only --staging is supported.");
+const staging = args.includes("--staging");
+const settingsFile = staging ? "infra/.env.staging" : "infra/.env";
+const compose = staging
+  ? ["compose", "--env-file", settingsFile, "-p", "sucms-staging", "-f", "infra/compose.yaml", "-f", "infra/compose.staging.yaml"]
+  : ["compose", "--env-file", settingsFile, "-f", "infra/compose.yaml"];
+let step = staging ? "load local staging settings" : "load local demo settings";
 try {
-  const settings = parse(await readFile(resolve(root, "infra/.env")));
+  const settings = parse(await readFile(resolve(root, settingsFile)));
   const origin = new URL(settings.PUBLIC_ORIGIN);
-  assert.ok(["localhost", "127.0.0.1"].includes(origin.hostname), "This check is for the local demo only");
+  const localOrigin = ["localhost", "127.0.0.1"].includes(origin.hostname);
+  assert.ok(localOrigin || (staging && origin.protocol === "https:"), "Staging must use HTTPS unless it is a local rehearsal");
   const docker = args => execFileSync(dockerExecutable(), [...compose, ...args], {
     cwd: root, encoding: "utf8", timeout: 30_000, stdio: ["ignore", "pipe", "pipe"]
   }).trim();
@@ -28,6 +35,10 @@ try {
     const published = (service.Publishers || []).filter(port => port.PublishedPort > 0);
     assert.equal(published.length, name === "web" ? 1 : 0);
     if (name === "web") assert.equal(published[0].URL, "127.0.0.1");
+  }
+  if (staging) {
+    step = "check the staging MySQL LTS version";
+    assert.match(docker(["exec", "-T", "mysql", "mysql", "--version"]), /\bVer 8\.4\./);
   }
   step = "check public SPA and gateway authorization";
   const page = await fetch(new URL("/login", origin), { signal: AbortSignal.timeout(10_000) });
@@ -57,7 +68,7 @@ except urllib.error.HTTPError as error:
 print('protected')`;
     assert.equal(docker(["exec", "-T", service, "python", "-c", code]), "protected");
   }
-  console.log("Docker smoke checks passed: five healthy services, loopback-only web, six ready databases, SPA routing, public API authorization, and internal service protection.");
+  console.log(`${staging ? "Staging rehearsal" : "Docker"} smoke checks passed: five healthy services, loopback-only web, six ready databases, SPA routing, public API authorization, and internal service protection${staging ? ", with MySQL 8.4 LTS" : ""}.`);
   console.log("Provider readiness, role workflows, uploads/restart persistence, and PDF downloads require the documented demo walkthrough.");
 } catch {
   // Do not print child-process output or resolved configuration containing secrets.

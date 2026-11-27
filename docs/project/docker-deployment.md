@@ -1,6 +1,22 @@
-# Phase 19 — Local Docker demo
+# Phase 19 — Local Docker demo and staging rehearsal
 
 The owner selected **run locally for a project/demo** on 2026-11-22. No hosting purchase, public deployment, or live-data migration is part of this setup.
+
+## Isolated staging rehearsal
+
+An isolated local staging rehearsal was added and verified on 2026-11-27. It uses the `sucms-staging` Compose project, `infra/.env.staging`, port `127.0.0.1:9080`, independent named volumes, and a digest-pinned MySQL 8.4 LTS image. It does not reuse or upgrade the demo database volume. Fresh initialization ran all ten migrations and the restricted application grants successfully.
+
+```powershell
+npm run staging:setup
+npm run staging:config
+npm run staging:up
+npm run staging:admin
+npm run staging:verify
+```
+
+Open **http://localhost:9080/login**. The synthetic Administrator email is `staging-admin@example.test`; its generated password is the private `ADMIN_BOOTSTRAP_PASSWORD` value in ignored `infra/.env.staging`. Do not share or commit that file. Use only synthetic records in this environment.
+
+The staging smoke check passed with five healthy services, six ready database connections, loopback-only web publication, SPA/API routing, unauthenticated denial, internal-service authentication and MySQL 8.4. The same revision also passed 100 API tests, 15 frontend tests and all TypeScript checks. This is a local release rehearsal, not the required hosted HTTPS staging environment. A real host, domain, TLS edge, production secret manager, monitored backups, restore drill and load/outage tests remain release work.
 
 ## What Docker changes
 
@@ -17,6 +33,8 @@ The Docker database starts separately from the existing Windows MySQL database. 
 | RAG | 8002 | Private | `rag-data` volume: sources, manifest, embedded vectors |
 
 Compose project name is `sucms-demo`, so Docker prefixes managed resources accordingly. API startup waits for MySQL initialization and readiness; optional AI services do not gate core API startup. The web waits for API readiness. Python healthchecks measure process liveness; provider configuration is shown separately by Administrator → System services. This follows [Compose dependency health conditions](https://docs.docker.com/compose/how-tos/startup-order/).
+
+The staging override changes only the database build to MySQL 8.4 and uses the explicit `sucms-staging` project name. Its service topology and private-network rules remain the same as the demo.
 
 ## Current verification boundary
 

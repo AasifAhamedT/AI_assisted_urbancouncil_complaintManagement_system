@@ -1,0 +1,5 @@
+services:
+  mysql:
+    build:
+      context: ..
+      dockerfile: infra/docker/mysql-8.4.Dockerfile
